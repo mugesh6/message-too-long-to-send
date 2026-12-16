@@ -1,0 +1,2464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anandam Trust — website content, page by page</title>
+<style>
+@font-face { font-family: "Anandam Sans"; font-weight: 100 900; src: url("../public/fonts/anandam/inter-tight-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Anandam Serif"; font-weight: 200 800; src: url("../public/fonts/anandam/newsreader-normal-latin.woff2") format("woff2"); }
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 18mm 18mm;
+  @top-left { content: string(section); font: 500 7.5pt "Anandam Sans"; color: #5a6779; letter-spacing: .06em; text-transform: uppercase; }
+  @top-right { content: "Anandam Trust · website content"; font: 500 7.5pt "Anandam Sans"; color: #5a6779; letter-spacing: .06em; text-transform: uppercase; }
+  @bottom-right { content: counter(page); font: 500 8pt "Anandam Sans"; color: #142b49; }
+  @bottom-left { content: "Text only · no images"; font: 400 7.5pt "Anandam Sans"; color: #5f6b7e; }
+}
+@page :first { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-right { content: none } @bottom-left { content: none } }
+
+html { -weasy-hyphens: none; }
+body { margin: 0; font-family: "Anandam Sans", "DejaVu Sans", sans-serif; color: #33425c; font-size: 9.6pt; line-height: 1.55; }
+
+/* cover */
+.cover { page: first; width: 210mm; height: 297mm; box-sizing: border-box; padding: 30mm 22mm 20mm; background: #fffcf5; display: block; page-break-after: always; }
+.cover .rule { width: 34mm; height: 3px; background: #f5b942; margin-bottom: 10mm; }
+.cover .eyebrow { font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: #254a91; font-weight: 600; }
+.cover h1 { font-family: "Anandam Serif", serif; font-weight: 500; font-size: 40pt; line-height: 1.04; color: #142b49; margin: 6mm 0 0; letter-spacing: -.01em; }
+.cover h1 em { font-style: italic; color: #254a91; }
+.cover .sub { margin-top: 7mm; font-size: 11pt; line-height: 1.5; color: #47536b; max-width: 118mm; }
+.cover .facts { margin-top: 16mm; display: flex; gap: 0; border-top: 1px solid #e8e2d3; border-bottom: 1px solid #e8e2d3; }
+.cover .facts div { flex: 1; padding: 5mm 0 4.5mm; }
+.cover .facts div + div { border-left: 1px solid #e8e2d3; padding-left: 6mm; }
+.cover .facts b { display: block; font-family: "Anandam Serif", serif; font-size: 20pt; color: #142b49; font-weight: 600; line-height: 1.1; }
+.cover .facts span { display: block; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #5a6779; margin-top: 1.5mm; }
+.cover .note { margin-top: 12mm; font-size: 8.6pt; color: #47536b; max-width: 120mm; line-height: 1.6; }
+.cover .foot { position: absolute; bottom: 20mm; left: 22mm; right: 22mm; font-size: 8pt; color: #5a6779; display: flex; justify-content: space-between; }
+
+/* contents */
+.toc { page-break-after: always; }
+.toc h2 { font-family: "Anandam Serif", serif; font-weight: 500; font-size: 22pt; color: #142b49; margin: 0 0 2mm; }
+.toc .lead { font-size: 9.5pt; color: #47536b; margin: 0 0 5mm; }
+.toc table.cols { width: 100%; border-collapse: collapse; }
+.toc table.cols td { width: 47%; vertical-align: top; padding: 0; }
+.toc table.cols td.gutter { width: 6%; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { display: flex; gap: 2.6mm; padding: 1.15mm 0; border-bottom: .4px solid #efe9dc; }
+.toc .n { font-size: 7.5pt; color: #7d6a44; font-variant-numeric: tabular-nums; padding-top: .8mm; }
+.toc .t { font-size: 8.8pt; color: #142b49; font-weight: 500; }
+.toc .t em { display: block; font-style: normal; font-size: 7.4pt; color: #5f6b7e; letter-spacing: .01em; }
+
+/* page sections */
+.page { break-before: page; }
+.page:first-of-type { break-before: auto; }
+.ph { border-bottom: 2px solid #142b49; padding-bottom: 3.5mm; margin-bottom: 5mm; }
+.ph .pn { font-size: 7.4pt; letter-spacing: .16em; color: #7d6a44; font-weight: 600; }
+.ph .pt { string-set: section content(); font-family: "Anandam Serif", serif; font-size: 17pt; line-height: 1.15; color: #142b49; font-weight: 500; margin: 1.5mm 0 1mm; }
+.ph .pp { font-size: 8pt; color: #254a91; margin: 0; letter-spacing: .02em; }
+.ph .pd { font-size: 8pt; color: #47536b; margin: 2.5mm 0 0; padding-left: 3mm; border-left: 2px solid #e8e2d3; }
+.ph .pd span { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: #5f6b7e; display: block; }
+
+.pb h2.s, .pb h3.s, .pb h4.s { font-family: "Anandam Serif", serif; color: #142b49; font-weight: 500; break-after: avoid; }
+.pb h2.s { font-size: 13pt; margin: 6mm 0 1.8mm; line-height: 1.25; }
+.pb h3.s { font-size: 10.6pt; margin: 4.5mm 0 1.2mm; }
+.pb h4.s { font-size: 9.6pt; margin: 3.5mm 0 1mm; }
+.pb p { margin: 0 0 1.9mm; }
+.pb p.tx { color: #33425c; font-size: 9.4pt; }
+.pb p.li { padding-left: 4mm; position: relative; color: #33425c; }
+.pb b.v { color: #142b49; font-weight: 600; }
+.pb p.li::before { content: "—"; position: absolute; left: 0; color: #9a8452; }
+.pb p.lbl { font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; color: #254a91; font-weight: 600; margin: 4mm 0 1.2mm; break-after: avoid; }
+.pb p.lbl + p.tx, .pb p.lbl + p.li { margin-top: 0; }
+@media screen {
+  body { max-width: 100%; overflow-wrap: break-word; }
+  .cover { width: auto; height: auto; padding: 18mm 14mm 12mm; }
+  .cover .foot { position: static; margin-top: 16mm; }
+  .toc table.cols td, .toc table.cols tr { display: block; width: auto; }
+  .toc table.cols td.gutter { display: none; }
+  .page { break-before: auto; margin: 14mm 6mm 0; }
+  .toc, .cover { margin: 0 6mm; }
+}
+@media screen and (min-width: 900px) {
+  .toc table.cols td { display: table-cell; width: 47%; }
+  .toc table.cols td.gutter { display: table-cell; width: 6%; }
+}
+.toc .t em, .ph .pp, .ph .pd { overflow-wrap: anywhere; }
+.meta { font-size: 8pt; color: #5a6779; margin-top: 6mm; border-top: .4px solid #efe9dc; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="rule"></div>
+  <div class="eyebrow">Anandam Trust · Ambattur, Chennai</div>
+  <h1>Every word on the website,<br><em>page by page.</em></h1>
+  <p class="sub">The complete text content of anandamoldagehome.org — all 40 public pages, in the order a visitor meets them, with no images, styling or code.</p>
+  <div class="facts">
+    <div><b>40</b><span>Pages</span></div>
+    <div><b>17,509</b><span>Words</span></div>
+    <div><b>7</b><span>Initiatives</span></div>
+  </div>
+  <p class="note">Each page begins with its name, its address on the site and the meta description a search engine shows. Headings appear larger, body text in full, and the short labels that sit above a heading (such as “Who we are”) in small capitals.</p>
+  <div class="foot"><span>Content export · 12 December 2026</span><span>Text only</span></div>
+</div>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <p class="lead">In site order: the home page first, then the Trust, the seven initiatives, giving, the media pages and the policies.</p>
+  <table class="cols"><tr>
+    <td><ol><li><span class="n">01</span>
+      <span class="t">Home<em>/</em></span></li><li><span class="n">02</span>
+      <span class="t">About the Trust<em>/about</em></span></li><li><span class="n">03</span>
+      <span class="t">Initiatives<em>/initiatives</em></span></li><li><span class="n">04</span>
+      <span class="t">Initiative · senior-citizens-home<em>/initiatives/senior-citizens-home</em></span></li><li><span class="n">05</span>
+      <span class="t">Initiative · education<em>/initiatives/education</em></span></li><li><span class="n">06</span>
+      <span class="t">Initiative · medical-care<em>/initiatives/medical-care</em></span></li><li><span class="n">07</span>
+      <span class="t">Initiative · special-school<em>/initiatives/special-school</em></span></li><li><span class="n">08</span>
+      <span class="t">Initiative · women-empowerment<em>/initiatives/women-empowerment</em></span></li><li><span class="n">09</span>
+      <span class="t">Initiative · hari-goshala<em>/initiatives/hari-goshala</em></span></li><li><span class="n">10</span>
+      <span class="t">Initiative · comfort-care<em>/initiatives/comfort-care</em></span></li><li><span class="n">11</span>
+      <span class="t">Impact<em>/impact</em></span></li><li><span class="n">12</span>
+      <span class="t">Donate<em>/donate</em></span></li><li><span class="n">13</span>
+      <span class="t">Get involved<em>/get-involved</em></span></li><li><span class="n">14</span>
+      <span class="t">Volunteer<em>/volunteer</em></span></li><li><span class="n">15</span>
+      <span class="t">Celebrate<em>/celebrate</em></span></li><li><span class="n">16</span>
+      <span class="t">CSR partnerships<em>/csr</em></span></li><li><span class="n">17</span>
+      <span class="t">Contact<em>/contact</em></span></li><li><span class="n">18</span>
+      <span class="t">Gallery<em>/gallery</em></span></li><li><span class="n">19</span>
+      <span class="t">News &amp; updates<em>/news</em></span></li><li><span class="n">20</span>
+      <span class="t">News · palliative-centre-design<em>/news/palliative-centre-design</em></span></li></ol></td>
+    <td class="gutter"></td>
+    <td><ol><li><span class="n">21</span>
+      <span class="t">News · special-school-therapy-room<em>/news/special-school-therapy-room</em></span></li><li><span class="n">22</span>
+      <span class="t">News · comfort-care-two-years<em>/news/comfort-care-two-years</em></span></li><li><span class="n">23</span>
+      <span class="t">News · board-exam-revision<em>/news/board-exam-revision</em></span></li><li><span class="n">24</span>
+      <span class="t">News · goshala-monsoon-fodder<em>/news/goshala-monsoon-fodder</em></span></li><li><span class="n">25</span>
+      <span class="t">News · deepavali-orders<em>/news/deepavali-orders</em></span></li><li><span class="n">26</span>
+      <span class="t">News · kallikuppam-health-camp<em>/news/kallikuppam-health-camp</em></span></li><li><span class="n">27</span>
+      <span class="t">News · annual-report-2025-26<em>/news/annual-report-2025-26</em></span></li><li><span class="n">28</span>
+      <span class="t">Stories<em>/stories</em></span></li><li><span class="n">29</span>
+      <span class="t">Story · the-teacher-who-came-back<em>/stories/the-teacher-who-came-back</em></span></li><li><span class="n">30</span>
+      <span class="t">Story · a-room-with-a-name-on-the-door<em>/stories/a-room-with-a-name-on-the-door</em></span></li><li><span class="n">31</span>
+      <span class="t">Story · twelve-weeks-one-sewing-machine<em>/stories/twelve-weeks-one-sewing-machine</em></span></li><li><span class="n">32</span>
+      <span class="t">Story · the-first-word<em>/stories/the-first-word</em></span></li><li><span class="n">33</span>
+      <span class="t">Story · medicines-that-do-not-stop-at-the-counter<em>/stories/medicines-that-do-not-stop-at-the-counter</em></span></li><li><span class="n">34</span>
+      <span class="t">Story · a-herd-not-counted-in-litres<em>/stories/a-herd-not-counted-in-litres</em></span></li><li><span class="n">35</span>
+      <span class="t">Newsletters<em>/newsletters</em></span></li><li><span class="n">36</span>
+      <span class="t">Privacy policy<em>/policies/privacy</em></span></li><li><span class="n">37</span>
+      <span class="t">Terms of use<em>/policies/terms</em></span></li><li><span class="n">38</span>
+      <span class="t">Refund policy<em>/policies/refund</em></span></li><li><span class="n">39</span>
+      <span class="t">Credits &amp; sources<em>/credits</em></span></li><li><span class="n">40</span>
+      <span class="t">Search<em>/search</em></span></li></ol></td>
+  </tr></table>
+</div>
+
+<section class="page" id="p1">
+  <header class="ph">
+    <span class="pn">01 / 40</span>
+    <h1 class="pt">Home</h1>
+    <p class="pp">/</p>
+    <p class="pd"><span>Meta description</span> Since 1995, Anandam Trust has run a free home for senior citizens in Ambattur, Chennai — with education, medical care, a special school, women's training, a goshala and pain and palliative care alongside it.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Free home for senior citizens · since 2003</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">110 senior citizens live at Anandam without paying for their room, food, medicines or care. Find the cause that moves you and the contribution that fits your life.</p>
+    <p class="lbl">Inside the Home Donate</p>
+    <p class="lbl">35 yrs of service</p>
+    <p class="lbl">220+ elders at home</p>
+    <p class="lbl">initiatives of care</p>
+    <p class="lbl">✦ Registered public charitable trust · 1995</p>
+    <p class="lbl">Who we are</p>
+    <h2 class="s">Anandam means joy. We built a place that lives up to the name.</h2>
+    <p class="tx">In 1995 a group of families in Ambattur registered a small public charitable trust with one intention: nobody in their neighbourhood should grow old alone, unwell, or unable to send a child to school.</p>
+    <p class="tx">Three decades later that intention has become seven initiatives on one campus — a free home for senior citizens, a tuition centre, a medical clinic, a special school, a skills initiative for women, a goshala, and comfort care for elders who need round-the-clock attention.</p>
+    <p class="tx">Anandam is a free home for senior citizens. It is not a paid home and it has no branches.</p>
+    <p class="lbl">Read our story See the impact</p>
+    <p class="lbl">35 years of service</p>
+    <p class="tx">“I came here with one bag and no address. Now I have people who ask whether I slept well.”</p>
+    <p class="lbl">A resident · since 2014</p>
+    <p class="lbl">Why we exist</p>
+    <h2 class="s">Compassion that has a schedule.</h2>
+    <p class="tx">Good intentions are easy. Running a kitchen for 330 meals a day, a clinic that never charges, and a school for children nobody else would teach — that takes systems. These are ours.</p>
+    <h3 class="s">Our mission</h3>
+    <p class="tx">To give a home, an education, healthcare and dignity to people in Chennai who cannot buy any of them — and to keep doing it for as long as they need us.</p>
+    <h3 class="s">Our vision</h3>
+    <p class="tx">A city where age, disability and poverty do not decide whether someone is cared for. One campus where seven kinds of need are met without a queue or a fee.</p>
+    <h3 class="s">Our promise</h3>
+    <p class="tx">No paid beds, no branches, no agents collecting on our behalf. Every rupee receipted. Every resident's file kept, every time, by name.</p>
+    <h3 class="s">Compassion</h3>
+    <p class="tx">We start with the person, not the programme.</p>
+    <h3 class="s">Dignity</h3>
+    <p class="tx">A room with a name on the door. A choice about lunch.</p>
+    <h3 class="s">Service</h3>
+    <p class="tx">The work is unglamorous and it happens daily.</p>
+    <h3 class="s">Integrity</h3>
+    <p class="tx">Receipts, records and no shortcuts with money.</p>
+    <h3 class="s">Belonging</h3>
+    <p class="tx">Nobody here is a case number.</p>
+    <p class="lbl">Our initiatives</p>
+    <h2 class="s">Seven ways we show up.</h2>
+    <p class="tx">Each initiative has its own daily routine, its own team and its own running cost. Choose the one that pulls at you.</p>
+    <p class="lbl">All initiatives</p>
+    <p class="tx">A Free Home for Senior Citizens Residential care · since 2003 Educational Assistance Learning · since 2010 Medical Care Centre Health · since 2015 Anandam Special School Inclusive learning · since 2022 Women Empowerment SDG 5 · Ambattur, Chennai Hari Goshala Animal care · since 2021 Pain &amp; Palliative Care Centre Upcoming · opening 2027</p>
+    <p class="tx">Use the arrow keys to move between initiatives. Seven programmes, one campus in Ambattur.</p>
+    <p class="lbl">Residential care · since 2003</p>
+    <h3 class="s">A Free Home for Senior Citizens</h3>
+    <p class="tx">A permanent, free home for 110 elders who have no income and no one to care for them.</p>
+    <p class="lbl">Explore this initiative Fund it from ₹1,500</p>
+    <p class="lbl">3 programme s · Photos illustrative</p>
+    <p class="lbl">110 residents at home</p>
+    <p class="lbl">Flagship · since 2003</p>
+    <h2 class="s">A free home, for as long as life lasts.</h2>
+    <p class="tx">24,000 square feet in Ambattur. Furnished rooms, three meals a day, a nurse on campus and a doctor on call. Not a paying guest house — a home, at no cost, with no end date.</p>
+    <p class="lbl">Residents</p>
+    <p class="tx"><b class="v">110</b> Opened 2003</p>
+    <p class="lbl">Campus</p>
+    <p class="lbl">24,000 sq ft Meals daily</p>
+    <p class="tx"><b class="v">330</b> Inside the Home Sponsor a resident</p>
+    <p class="lbl">Education · since 2010</p>
+    <h2 class="s">The first person in a family to finish school.</h2>
+    <p class="tx">Most dropouts here are not caused by ability. They are caused by a fees notice in December. Anandam pays school and college fees directly, supplies the year’s books and uniform, and runs a free tuition centre six evenings a week.</p>
+    <p class="li">Fees paid straight to the school, not through a family</p>
+    <p class="li">Small tuition batches for Classes 6 to 12</p>
+    <p class="li">Board-exam revision with model papers</p>
+    <p class="li">College and scholarship application help</p>
+    <p class="lbl">The tuition centre 6,500+ students supported</p>
+    <p class="lbl">Cumulative impact</p>
+    <h2 class="s">The numbers behind the daily work.</h2>
+    <p class="tx">Counted since each programme began. Cumulative figures, reviewed annually and published in the Trust's annual report.</p>
+    <p class="lbl">Read the impact report</p>
+    <p class="lbl">Elders cared for</p>
+    <p class="lbl">220+</p>
+    <p class="lbl">Residents supported at the Home since 2003</p>
+    <p class="lbl">Students supported</p>
+    <p class="tx"><b class="v">6,500+</b> School fees, books and free tuition</p>
+    <p class="lbl">Patient visits</p>
+    <p class="lbl">140,523+</p>
+    <p class="lbl">Free consultations at the Medical Care Centre</p>
+    <p class="lbl">Meals served</p>
+    <p class="tx"><b class="v">1.2M+</b> Breakfast, lunch and dinner, every day</p>
+    <p class="lbl">Women trained</p>
+    <p class="lbl">600+</p>
+    <p class="lbl">Tailoring, aari, bakery and computer skills</p>
+    <p class="lbl">Animals cared for</p>
+    <p class="lbl">120+</p>
+    <p class="lbl">Cattle sheltered and treated at Hari Goshala</p>
+    <p class="lbl">Years of service</p>
+    <p class="tx"><b class="v">35+</b> Registered in 1995, serving ever since</p>
+    <p class="lbl">Team members</p>
+    <p class="lbl">140+</p>
+    <p class="lbl">Caretakers, teachers, nurses, therapists, cooks</p>
+    <p class="tx">Figures reported by the Trust; individual programme counts are confirmed in the annual report.</p>
+    <p class="lbl">Stories from the campus</p>
+    <h2 class="s">What change actually looks like.</h2>
+    <p class="tx">Not campaigns — Tuesdays. A word spoken for the first time, a sewing machine that pays for itself, a door with a name on it.</p>
+    <p class="lbl">All stories</p>
+    <p class="lbl">Education · 4 min read</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Read the story</p>
+    <p class="lbl">Senior care · 5 min read</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Livelihoods · 4 min read</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">From the campus</p>
+    <h2 class="s">Ordinary days, in pictures.</h2>
+    <p class="tx">Illustrative photographs while the Trust catalogues its own archive.</p>
+    <p class="lbl">Open the gallery</p>
+    <p class="tx">Morning pranam, before the day begins The library corner, open all day Chess after breakfast The women's ward The men's ward The afternoon batch</p>
+    <p class="tx">I stitched my first blouse in the third week. My daughter wore it to school and told everyone her mother made it.</p>
+    <p class="lbl">A tailoring graduate Women Empowerment, batch of 2023</p>
+    <p class="tx">I volunteer on Sundays for the doubt sessions. The children ask better questions than my college students did.</p>
+    <p class="lbl">A volunteer teacher Tuition centre</p>
+    <p class="lbl">Our journey</p>
+    <h2 class="s">Thirty years, one address.</h2>
+    <p class="tx">Anandam has grown initiative by initiative, never by opening a second branch.</p>
+    <p class="lbl">The full history</p>
+    <p class="lbl">1995</p>
+    <h3 class="s">Anandam Trust registered</h3>
+    <p class="tx">A group of families in Ambattur register a public charitable trust with one intention: nobody in their neighbourhood should grow old alone.</p>
+    <p class="lbl">2003</p>
+    <p class="tx">The Home opens its doors. It is not a paid home and it has never had branches — a promise the Trust still keeps.</p>
+    <p class="lbl">2010</p>
+    <h3 class="s">Educational assistance</h3>
+    <p class="tx">School fees, books and a free tuition centre begin supporting first-generation learners.</p>
+    <p class="lbl">2015</p>
+    <h3 class="s">Free medical care centre</h3>
+    <p class="tx">Consultations, medicines and follow-up care at no cost for low-income households.</p>
+    <p class="lbl">2021</p>
+    <h3 class="s">Hari Goshala</h3>
+    <p class="tx">A shelter near Melkondaiyur extends the Trust's care to cattle in distress.</p>
+    <p class="lbl">2022</p>
+    <h3 class="s">Anandam Special School</h3>
+    <p class="tx">A learning centre for children with learning difficulties and special educational needs.</p>
+    <p class="lbl">2024</p>
+    <h3 class="s">Comfort Care Centre</h3>
+    <p class="tx">Round-the-clock medical care and companionship for senior citizens who need more support than the Home alone can give.</p>
+    <p class="lbl">2027</p>
+    <h3 class="s">Pain &amp; Palliative Care Centre</h3>
+    <p class="tx">The next initiative: a 50+ bedded building for pain relief, nursing and family support for patients with serious illness. Design under way; opening planned for 2027.</p>
+    <p class="lbl">Get involved</p>
+    <h2 class="s">You do not need to be rich. You need to choose.</h2>
+    <p class="tx">Money helps most, because the kitchen does not run on goodwill. But time, skills and a shared post all count.</p>
+    <p class="lbl">All the ways to help</p>
+    <p class="lbl">Money</p>
+    <h3 class="s">Give once or monthly</h3>
+    <p class="tx">Fund meals, medicines, school kits or a trainee's materials. Every gift is receipted, and monthly giving is what keeps the kitchen running.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">Time</p>
+    <h3 class="s">Volunteer a skill</h3>
+    <p class="tx">Teach maths on a Sunday, sing with the residents, take photographs, fix a machine, or run a mock interview for a Class 12 student.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">CSR</p>
+    <h3 class="s">Partner as a company</h3>
+    <p class="tx">Adopt a programme, fund a room, or send a team for a structured volunteering day. 80G receipts and utilisation reports provided.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">Occasions</p>
+    <h3 class="s">Celebrate with us</h3>
+    <p class="tx">Mark a birthday, anniversary or remembrance by sponsoring a meal, a festival or a day at the Home. We will send photographs.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">Transparency</p>
+    <h2 class="s">You are entitled to ask where it goes.</h2>
+    <h3 class="s">Receipted, every time</h3>
+    <p class="tx">Every gift is receipted with an 80G receipt and the Trust's registration details.</p>
+    <h3 class="s">Audited accounts</h3>
+    <p class="tx">Annual accounts are audited and included in the annual report, available from the office.</p>
+    <h3 class="s">No agents</h3>
+    <p class="tx">The Trust does not authorise any individual or agency to collect donations on its behalf.</p>
+    <h3 class="s">One campus</h3>
+    <p class="lbl">Monthly letter</p>
+    <h2 class="s">One letter. Real numbers.</h2>
+    <p class="tx">What the kitchen spent, what the clinic treated, which child passed, what the goshala needs. Sent at the start of each month, written by the office.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Or simply call</p>
+    <p class="lbl">044-26860099 10.00 AM – 5.00 PM, Monday to Saturday</p>
+    <p class="lbl">Visit</p>
+    <p class="tx">Anna Street, Gangai Nagar, Kallikuppam, Ambattur, Chennai 600053</p>
+    <p class="lbl">Call</p>
+    <p class="lbl">Write</p>
+    <p class="lbl">anandamtrust2003@gmail.com</p>
+    <p class="lbl">Every contribution counts</p>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p2">
+  <header class="ph">
+    <span class="pn">02 / 40</span>
+    <h1 class="pt">About the Trust</h1>
+    <p class="pp">/about</p>
+    <p class="pd"><span>Meta description</span> Anandam Trust was registered in 1995 and opened its free home for senior citizens in 2003. Read the history, the people who run it, and how it is governed.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">About Anandam</p>
+    <h2 class="s">Thirty years, one address, seven initiatives.</h2>
+    <p class="tx">A trust registered by families in Ambattur in 1995, which opened a free home in 2003 and has grown initiative by initiative since — never by opening a second branch.</p>
+    <p class="tx">Founded 1995 Free home since 2003 Team 140+ Campus 24,000 sq ft</p>
+    <p class="lbl">The story</p>
+    <h2 class="s">It started with an empty house and a question about a neighbour.</h2>
+    <p class="tx">In the early 1990s, a group of families in Ambattur noticed the same thing in their own streets: elderly people who had worked their whole lives, now living alone, without income, and without anyone to check on them.</p>
+    <p class="tx">In 1995 they registered Anandam Trust as a public charitable trust. They began with small acts — groceries, medicine, a visit — and quickly discovered that small acts were not enough. What an older person without a family needed was a roof, a routine and a doctor, permanently.</p>
+    <p class="tx">In 2003 the Trust opened a free home for senior citizens on 24,000 square feet of land in Ambattur. It was not a paying guest house. It was not a hostel with a monthly bill. Residents came, and stayed, at no cost.</p>
+    <p class="tx">The rule we set in 2003 has not changed: once someone is home, they are home for as long as they live.</p>
+    <p class="tx">Every initiative since then has followed the same logic. Children were dropping out of school for want of fees, so the Trust began paying fees in 2010. Families were delaying treatment they could not afford, so a free medical centre opened in 2015. Cattle were being abandoned in the area, so the Goshala began in 2021. Children with learning difficulties were being written off, so the Special School opened in 2022. Elders needed more care than a home could give, so round-the-clock comfort care began inside the Home in 2024.</p>
+    <p class="tx">The Pain &amp; Palliative Care Centre — 50+ beds, opening in 2027 — is the next one. It will not be the last.</p>
+    <p class="lbl">The seven initiatives What it has added up to</p>
+    <h3 class="s">Anandam in one paragraph</h3>
+    <p class="tx">A free home for senior citizens, a fee-paying-free school support programme, a free clinic, a special school, a women's skills initiative, a goshala and a pain and palliative care centre. One campus. No branches. No agents.</p>
+    <p class="tx">Anandam is a free home for senior citizens. It is not a paid home and it has no branches.</p>
+    <p class="lbl">What we believe</p>
+    <h2 class="s">Care is a practice, not a feeling.</h2>
+    <h3 class="s">A home, not a bed</h3>
+    <p class="tx">Residents decorate their rooms, keep their routines and sit on the resident committee. Care that removes choice is not care.</p>
+    <h3 class="s">Free means free</h3>
+    <p class="tx">No fees, no deposits, no contribution from families who cannot pay. If a service is advertised as free, it is free.</p>
+    <h3 class="s">Fix the reason</h3>
+    <p class="tx">A meal helps today. A tuition class, a sewing machine or a free clinic changes what happens next year.</p>
+    <h3 class="s">Records, always</h3>
+    <p class="tx">Every resident has a medical file. Every donation has a receipt. Every programme has a count that can be checked.</p>
+    <p class="lbl">Our journey</p>
+    <h2 class="s">Eight dates that explain the campus.</h2>
+    <p class="lbl">1995</p>
+    <h3 class="s">Anandam Trust registered</h3>
+    <p class="tx">A group of families in Ambattur register a public charitable trust with one intention: nobody in their neighbourhood should grow old alone.</p>
+    <p class="lbl">2003</p>
+    <h3 class="s">A free home for senior citizens</h3>
+    <p class="tx">The Home opens its doors. It is not a paid home and it has never had branches — a promise the Trust still keeps.</p>
+    <p class="lbl">2010</p>
+    <h3 class="s">Educational assistance</h3>
+    <p class="tx">School fees, books and a free tuition centre begin supporting first-generation learners.</p>
+    <p class="lbl">2015</p>
+    <h3 class="s">Free medical care centre</h3>
+    <p class="tx">Consultations, medicines and follow-up care at no cost for low-income households.</p>
+    <p class="lbl">2021</p>
+    <h3 class="s">Hari Goshala</h3>
+    <p class="tx">A shelter near Melkondaiyur extends the Trust's care to cattle in distress.</p>
+    <p class="lbl">2022</p>
+    <h3 class="s">Anandam Special School</h3>
+    <p class="tx">A learning centre for children with learning difficulties and special educational needs.</p>
+    <p class="lbl">2024</p>
+    <h3 class="s">Comfort Care Centre</h3>
+    <p class="tx">Round-the-clock medical care and companionship for senior citizens who need more support than the Home alone can give.</p>
+    <p class="lbl">2027</p>
+    <h3 class="s">Pain &amp; Palliative Care Centre</h3>
+    <p class="tx">The next initiative: a 50+ bedded building for pain relief, nursing and family support for patients with serious illness. Design under way; opening planned for 2027.</p>
+    <p class="lbl">Governance</p>
+    <h2 class="s">The board that carries the responsibility.</h2>
+    <p class="tx">Anandam is governed by its trustees, who serve without remuneration. Day-to-day running is delegated to programme heads and a 140-strong team of caretakers, teachers, nurses, therapists, cooks and administrators.</p>
+    <p class="lbl">BR</p>
+    <h3 class="s">Ms. Bhageerathy Ramamoorthy</h3>
+    <p class="lbl">Managing Trustee</p>
+    <p class="tx">Leads the Trust's administration, donor relationships and corporate partnerships, and has guided the Home since its earliest years.</p>
+    <p class="lbl">KN</p>
+    <h3 class="s">Mr. K. Narayanan</h3>
+    <p class="lbl">Trustee · Admissions</p>
+    <p class="tx">Oversees admissions for the Home and the Special School, and is the first conversation most families have with Anandam.</p>
+    <p class="lbl">RR</p>
+    <h3 class="s">Mr. R. Rajkumar</h3>
+    <p class="lbl">Trustee</p>
+    <p class="tx">Supports strategy, government liaison and resource mobilisation across the Trust's seven service initiatives.</p>
+    <p class="lbl">AJ</p>
+    <h3 class="s">Prof. Anand Jagadeesan</h3>
+    <p class="lbl">Trustee</p>
+    <p class="tx">Guides the educational assistance programme and the tuition centre's academic direction.</p>
+    <p class="lbl">SR</p>
+    <h3 class="s">Mr. S. Ramamoorthy</h3>
+    <p class="lbl">Trustee</p>
+    <p class="tx">Oversees project planning and implementation, including the campus expansion and the Hari Goshala.</p>
+    <p class="tx">Portraits are not shown here; the Trust will publish approved photographs of trustees on request.</p>
+    <p class="lbl">The team</p>
+    <h2 class="s">140 people, most of them unseen.</h2>
+    <p class="tx">The work that makes a campus function rarely appears in a photograph: the cook who starts at five, the night nurse, the physiotherapy assistant, the tailor who teaches a beginner how to hold a needle.</p>
+    <p class="li">Care team Caretakers, night supervisors, housekeeping</p>
+    <p class="li">Health team Nurses, visiting doctors, pharmacists, physiotherapists</p>
+    <p class="li">Teaching team Tuition teachers, special educators, therapists</p>
+    <p class="li">Skills team Tailoring, aari, bakery and computer instructors</p>
+    <p class="li">Goshala team Keepers and a visiting veterinarian</p>
+    <p class="li">Office team Accounts, admissions, donor relations, communications</p>
+    <p class="lbl">Accountability</p>
+    <h2 class="s">What you can hold us to.</h2>
+    <h3 class="s">Registered public charitable trust</h3>
+    <p class="tx">Registered in 1995 under the Indian Trusts Act, with a board of five trustees.</p>
+    <h3 class="s">80G receipts</h3>
+    <p class="tx">Donations are eligible for deduction under Section 80G; confirm current validity with the office before relying on it.</p>
+    <h3 class="s">Audited accounts</h3>
+    <p class="tx">Annual accounts are audited and published in the Trust's annual report.</p>
+    <h3 class="s">No FCRA registration</h3>
+    <p class="tx">The Trust cannot currently accept foreign contributions. Please contact the office before transferring from abroad.</p>
+    <h3 class="s">No collectors</h3>
+    <p class="tx">No individual or agency is authorised to collect money on the Trust's behalf.</p>
+    <p class="tx">Want the annual report, the audit or a specific utilisation statement? Write to anandamtrust2003@gmail.com or call 044-26860099.</p>
+    <p class="tx">Media, researchers or CSR teams: the office can arrange a campus visit and a briefing.</p>
+    <p class="lbl">Contact the office</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Thirty years is a long time to keep a promise.</h2>
+    <p class="tx">Help the next thirty start well.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p3">
+  <header class="ph">
+    <span class="pn">03 / 40</span>
+    <h1 class="pt">Initiatives</h1>
+    <p class="pp">/initiatives</p>
+    <p class="pd"><span>Meta description</span> A free home for senior citizens, education, medical care, a special school, women empowerment training, Hari Goshala and a pain and palliative care centre — all on one campus in Ambattur, Chennai.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Seven initiatives · one campus</p>
+    <h2 class="s">Care that meets people where they actually are.</h2>
+    <p class="tx">Anandam is not a single programme with a single waiting list. It is seven, each with its own team, routine and running cost — because the need in one neighbourhood never comes in one shape.</p>
+    <p class="tx">Anandam Home Education Medical care Special school Women Empowerment Hari Goshala Pain &amp; Palliative Care</p>
+    <p class="tx">Each initiative below is a separate programme with its own budget. Photographs of the Home, the education centre, the special school, the medical centre, the Women Empowerment initiative and the Goshala are the Trust's own; others are illustrative while its wider archive is catalogued. Programme figures are the Trust's cumulative counts.</p>
+    <p class="lbl">Residential care · since 2003</p>
+    <h2 class="s">A Free Home for Senior Citizens</h2>
+    <p class="tx">A permanent, free home for 110 elders who have no income and no one to care for them.</p>
+    <p class="lbl">Residents</p>
+    <p class="tx"><b class="v">110</b> Opened 2003</p>
+    <p class="lbl">Campus</p>
+    <p class="lbl">24,000 sq ft Meals daily</p>
+    <p class="tx"><b class="v">330</b> Programmes</p>
+    <p class="tx">Daily care and companionship Healthcare and physiotherapy Wellbeing, festivals and outings</p>
+    <p class="lbl">Explore Anandam Home Fund it from ₹1,500</p>
+    <p class="lbl">Learning · since 2010</p>
+    <h2 class="s">Educational Assistance</h2>
+    <p class="tx">School fees, books, uniforms and a free tuition centre for first-generation learners.</p>
+    <p class="lbl">Students supported</p>
+    <p class="tx"><b class="v">6,500+</b> Started</p>
+    <p class="tx"><b class="v">2010</b> Tuition centre</p>
+    <p class="lbl">Free</p>
+    <p class="lbl">Classes</p>
+    <p class="lbl">6 to 12 Programmes</p>
+    <p class="tx">Free tuition centre Fees, books and scholarships Learning support and mentoring</p>
+    <p class="lbl">Explore Education Fund it from ₹1,500</p>
+    <p class="lbl">Health · since 2015</p>
+    <h2 class="s">Medical Care Centre</h2>
+    <p class="tx">Free consultations, medicines and follow-up care for low-income households in Ambattur.</p>
+    <p class="lbl">Patient visits</p>
+    <p class="tx"><b class="v">140,523+</b> Opened</p>
+    <p class="tx"><b class="v">2015</b> Consultation fee</p>
+    <p class="tx"><b class="v">₹0</b> Medicines Free</p>
+    <p class="lbl">Programmes</p>
+    <p class="tx">Free outpatient care Pharmacy and diagnostics Community health camps</p>
+    <p class="lbl">Explore Medical care Fund it from ₹1,500</p>
+    <p class="lbl">Inclusive learning · since 2022</p>
+    <h2 class="s">Anandam Special School</h2>
+    <p class="tx">Specialist education, therapy and family support for children with learning difficulties.</p>
+    <p class="lbl">Opened</p>
+    <p class="tx"><b class="v">2022</b> Class size</p>
+    <p class="lbl">Small</p>
+    <p class="lbl">Therapy</p>
+    <p class="lbl">On site</p>
+    <p class="lbl">Fees</p>
+    <p class="lbl">Free</p>
+    <p class="lbl">Programmes</p>
+    <p class="tx">Individual learning programmes Therapy and counselling Family support and inclusion</p>
+    <p class="lbl">Explore Special school Fund it from ₹1,500</p>
+    <p class="lbl">SDG 5 · Ambattur, Chennai</p>
+    <h2 class="s">Women Empowerment</h2>
+    <p class="tx">Free certified skill training for single mothers, widows and underprivileged women, with Atos Foundation.</p>
+    <p class="lbl">Women per year (Atos funded)</p>
+    <p class="tx"><b class="v">768</b> Proposed reach FY 2026–28</p>
+    <p class="tx"><b class="v">1,536</b> Certified course</p>
+    <p class="lbl">4 months Batches a year</p>
+    <p class="lbl">Programmes</p>
+    <p class="tx">Tailoring Class Aari Embroidery Bakery Unit Computer Literacy Fashion Designing Diaper Unit Production</p>
+    <p class="lbl">Explore Women Empowerment</p>
+    <p class="lbl">Animal care · since 2021</p>
+    <h2 class="s">Hari Goshala</h2>
+    <p class="tx">Shelter, fodder and veterinary care for cattle in distress, near Melkondaiyur.</p>
+    <p class="lbl">Animals cared for</p>
+    <p class="tx"><b class="v">120+</b> Opened 2021</p>
+    <p class="lbl">Location</p>
+    <p class="lbl">Melkondaiyur</p>
+    <p class="lbl">Vet visits</p>
+    <p class="lbl">Regular</p>
+    <p class="lbl">Programmes</p>
+    <p class="tx">Shelter and daily fodder Veterinary care and rescue Volunteering and school visits</p>
+    <p class="lbl">Explore Hari Goshala Fund it from ₹1,500</p>
+    <p class="lbl">Upcoming · opening 2027</p>
+    <h2 class="s">Pain &amp; Palliative Care Centre</h2>
+    <p class="tx">An upcoming 50+ bedded centre for pain relief, nursing and family support for patients with serious illness. Opening 2027.</p>
+    <p class="lbl">Opening</p>
+    <p class="tx"><b class="v">2027</b> Beds 50+</p>
+    <p class="lbl">Care</p>
+    <p class="lbl">24 × 7 Fee Free</p>
+    <p class="lbl">Programmes</p>
+    <p class="tx">24-hour nursing Dementia and memory care Palliative and end-of-life care</p>
+    <p class="lbl">Explore Pain &amp; Palliative Care Fund it from ₹1,500</p>
+    <p class="lbl">Where the money goes</p>
+    <h2 class="s">Every initiative has a running cost, and every cost is monthly.</h2>
+    <p class="tx">Rice, dal and cooking oil. Medicines that run out. Fodder that has to be bought before the monsoon. Cloth for a new batch of trainees. Monthly giving is what lets the Trust plan rather than react.</p>
+    <p class="lbl">Donate Talk to the office</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Pick an initiative. Fund a week of it.</h2>
+    <p class="tx">You do not have to fund everything. A week of meals, a month of medicines, a term of school — each one is a real, finite thing.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p4">
+  <header class="ph">
+    <span class="pn">04 / 40</span>
+    <h1 class="pt">Initiative · senior-citizens-home</h1>
+    <p class="pp">/initiatives/senior-citizens-home</p>
+    <p class="pd"><span>Meta description</span> A permanent, free home for 110 elders who have no income and no one to care for them.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Residential care · since 2003</p>
+    <h2 class="s">A Free Home for Senior Citizens</h2>
+    <p class="tx">A permanent, free home for 110 elders who have no income and no one to care for them.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">110</b> Residents</p>
+    <p class="tx"><b class="v">2003</b> Opened</p>
+    <p class="tx">Anandam means joy. The name was chosen for a home where a person who has spent a lifetime working can finally rest — not as a guest, not as a paying resident, but as family.</p>
+    <p class="tx">The Home sits on 24,000 square feet in Ambattur, Chennai. It is free, it is permanent, and it is there for elders who have no income and no children to care for them. Anyone who meets the admission criteria is welcome regardless of caste, creed or religion.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">A room of one's own</h3>
+    <p class="tx">Furnished rooms with cots, storage, fans and attached bathroom access, kept clean by a housekeeping team.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Three meals, every day</h3>
+    <p class="tx">Breakfast, lunch and dinner cooked on site, with special diets for diabetes, hypertension and post-surgery recovery.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Medical attention</h3>
+    <p class="tx">Daily visits from the in-house nurse, weekly doctor rounds and free medicines from the Medical Care Centre next door.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Company</h3>
+    <p class="tx">Morning prayers, newspaper hour, television, indoor games, festival celebrations and daily conversation.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Physiotherapy</h3>
+    <p class="tx">Mobility support and exercises for residents recovering from fractures, strokes and age-related weakness.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Dignity at the end</h3>
+    <p class="tx">Palliative support and family-style last rites for residents who have nobody else to arrange them.</p>
+    <p class="tx">I came here with one bag and no address. Now I have a room, a doctor and people who ask whether I slept well.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">Daily care and companionship</h3>
+    <p class="tx">What a normal Tuesday looks like inside the Home, from the first cup of coffee to lights out.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Healthcare and physiotherapy</h3>
+    <p class="tx">Free medical care, medicines and mobility support for residents, including those without any family.</p>
+    <p class="lbl">Programme 03</p>
+    <h3 class="s">Wellbeing, festivals and outings</h3>
+    <p class="tx">The part of care that does not fit on a medical chart: birthdays, bhajans, movie days and the beach.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">Is the Home really free?</p>
+    <p class="tx">Who can apply for admission?</p>
+    <p class="tx">Are there branches?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 A day of meals Breakfast, lunch and dinner for a resident for a day.</p>
+    <p class="li">₹1,500 A week of care A resident's meals, medicines and caretaking for a week.</p>
+    <p class="li">₹5,000 A month of dignity Support a resident's full monthly care — food, health, laundry and company.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Education Learning · since 2010 Medical care Health · since 2015 Special school Inclusive learning · since 2022</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep anandam home running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p5">
+  <header class="ph">
+    <span class="pn">05 / 40</span>
+    <h1 class="pt">Initiative · education</h1>
+    <p class="pp">/initiatives/education</p>
+    <p class="pd"><span>Meta description</span> School fees, books, uniforms and a free tuition centre for first-generation learners.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Learning · since 2010</p>
+    <h2 class="s">Educational Assistance</h2>
+    <p class="tx">School fees, books, uniforms and a free tuition centre for first-generation learners.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">6,500+</b> Students supported</p>
+    <p class="tx"><b class="v">2010</b> Started</p>
+    <p class="tx">The first person in a family to finish school carries more than a certificate. They carry the family's expectations, and often a bill nobody at home can pay.</p>
+    <p class="tx">Anandam Educational Assistance was started in 2010 for exactly those students: children from low-income households in and around Ambattur who were doing well at school and about to drop out for want of fees, books or a uniform.</p>
+    <p class="tx">Today the programme supports school and college students, and runs a free tuition centre after school hours for first-generation learners.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">School fees</h3>
+    <p class="tx">Term fees paid directly to the school so the money reaches the classroom.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Books and uniforms</h3>
+    <p class="tx">A full kit at the start of every academic year, including notebooks, geometry sets and shoes.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Free tuition</h3>
+    <p class="tx">After-school coaching in maths, science, English and Tamil, taught by trained teachers.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Exam preparation</h3>
+    <p class="tx">Special classes for Class 10 and 12 board examinations, with model papers and revision sessions.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">College guidance</h3>
+    <p class="tx">Help with applications, scholarships and the paperwork that decides whether a student enrols.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">A quiet place to study</h3>
+    <p class="tx">A reading room with reference books, lighting and a teacher on hand for doubts.</p>
+    <p class="tx">My mother could not read the fees notice. I could. That is the whole reason I am still in school.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">Free tuition centre</h3>
+    <p class="tx">After-school classes for first-generation learners, from Class 6 to Class 12.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Fees, books and scholarships</h3>
+    <p class="tx">Paying school and college fees directly, and keeping a student enrolled through the year.</p>
+    <p class="lbl">Programme 03</p>
+    <h3 class="s">Learning support and mentoring</h3>
+    <p class="tx">Catch-up classes, reading help and a mentor for students who are close to giving up.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">How does a student join the tuition centre?</p>
+    <p class="tx">Does the Trust pay college fees?</p>
+    <p class="tx">Can I sponsor one named student?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 A school kit Notebooks, stationery and a school bag for one student.</p>
+    <p class="li">₹1,500 A term of tuition After-school classes and an evening snack for a month.</p>
+    <p class="li">₹5,000 A year of school Contributes to one student's annual fees, books and uniform.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Medical care Health · since 2015 Special school Inclusive learning · since 2022</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep education running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p6">
+  <header class="ph">
+    <span class="pn">06 / 40</span>
+    <h1 class="pt">Initiative · medical-care</h1>
+    <p class="pp">/initiatives/medical-care</p>
+    <p class="pd"><span>Meta description</span> Free consultations, medicines and follow-up care for low-income households in Ambattur.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Health · since 2015</p>
+    <h2 class="s">Medical Care Centre</h2>
+    <p class="tx">Free consultations, medicines and follow-up care for low-income households in Ambattur.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">140,523+</b> Patient visits</p>
+    <p class="tx"><b class="v">2015</b> Opened</p>
+    <p class="tx">A fever should not become a debt. For a daily-wage household in Ambattur, one hospital visit can cost a week's income — so people wait, and wait, until waiting is no longer an option.</p>
+    <p class="tx">Anandam Medical Care Centre opened in 2015 to break that wait. Consultations are free. Medicines are free. Follow-up is free. The centre serves residents of the Home, families in the neighbourhood and patients referred by local schools and self-help groups.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">General medicine</h3>
+    <p class="tx">Daily outpatient consultations for fever, infections, diabetes, hypertension and common chronic conditions.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Free pharmacy</h3>
+    <p class="tx">Essential medicines dispensed on site at no cost, with dosage explained in Tamil.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Diagnostics</h3>
+    <p class="tx">Basic blood tests, blood pressure and sugar monitoring, with referrals for scans and specialist care.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Wound and dressing care</h3>
+    <p class="tx">Daily dressing for ulcers, burns and post-operative wounds, especially for patients who cannot travel.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Referral support</h3>
+    <p class="tx">Referrals to government and private hospitals, with help on paperwork and follow-up.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Community health camps</h3>
+    <p class="tx">Periodic camps in surrounding streets for screening, eye checks and health awareness.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">Free outpatient care</h3>
+    <p class="tx">Daily consultations and medicines for anyone who cannot afford private care.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Pharmacy and diagnostics</h3>
+    <p class="tx">The medicines and basic tests that make a free consultation actually free.</p>
+    <p class="lbl">Programme 03</p>
+    <p class="tx">Screening, eye checks and health awareness in the streets around the campus.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">Who can use the Medical Care Centre?</p>
+    <p class="tx">Do I need an appointment?</p>
+    <p class="tx">Does the centre handle emergencies?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 Ten consultations Covers the medicines for ten outpatient visits.</p>
+    <p class="li">₹1,500 A month of medicines Chronic-illness medicines for several patients for a month.</p>
+    <p class="li">₹5,000 A health camp Contributes to a neighbourhood screening camp for around 80 people.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Education Learning · since 2010 Special school Inclusive learning · since 2022</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep medical care running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p7">
+  <header class="ph">
+    <span class="pn">07 / 40</span>
+    <h1 class="pt">Initiative · special-school</h1>
+    <p class="pp">/initiatives/special-school</p>
+    <p class="pd"><span>Meta description</span> Specialist education, therapy and family support for children with learning difficulties.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Inclusive learning · since 2022</p>
+    <h2 class="s">Anandam Special School</h2>
+    <p class="tx">Specialist education, therapy and family support for children with learning difficulties.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">2022</b> Opened Small</p>
+    <p class="lbl">Class size</p>
+    <p class="tx">Some children are called slow before anyone has properly taught them. A learning difficulty is not a lack of intelligence, but in a crowded classroom it can look like one.</p>
+    <p class="tx">Anandam Special School opened in 2022 for children from low-income families who have learning difficulties and special educational needs. Teaching is individual, patient and built around the child rather than the syllabus.</p>
+    <p class="tx">Speech therapy, occupational therapy and counselling are part of the school day, and parents are taught how to continue the work at home.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">Individual education plans</h3>
+    <p class="tx">Every child has a written plan, reviewed each term with teachers, therapists and parents.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Speech therapy</h3>
+    <p class="tx">Weekly sessions for children with speech delay, stammering and communication difficulties.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Occupational therapy</h3>
+    <p class="tx">Support for motor skills, sensory regulation, handwriting and daily living.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Behaviour support</h3>
+    <p class="tx">Positive behaviour strategies, with a counsellor working alongside teachers and families.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Parent training</h3>
+    <p class="tx">Monthly workshops so that the work at school continues at home.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Inclusion support</h3>
+    <p class="tx">Help for children ready to move into a mainstream school, including liaison with the receiving school.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">Individual learning programmes</h3>
+    <p class="tx">A plan per child, reviewed every term, taught in small groups.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Therapy and counselling</h3>
+    <p class="tx">Speech, occupational therapy and emotional support built into the school day.</p>
+    <p class="lbl">Programme 03</p>
+    <h3 class="s">Family support and inclusion</h3>
+    <p class="tx">Helping parents understand the diagnosis, and helping children move into mainstream school when ready.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">How is a child admitted?</p>
+    <p class="tx">Is there a fee?</p>
+    <p class="tx">What ages do you teach?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 Learning materials Visual aids and manipulatives for one child.</p>
+    <p class="li">₹1,500 A month of therapy Speech or occupational therapy sessions for a child.</p>
+    <p class="li">₹5,000 A term of school Contributes to a child's full term — teaching, therapy and transport.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Education Learning · since 2010 Medical care Health · since 2015</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep special school running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p8">
+  <header class="ph">
+    <span class="pn">08 / 40</span>
+    <h1 class="pt">Initiative · women-empowerment</h1>
+    <p class="pp">/initiatives/women-empowerment</p>
+    <p class="pd"><span>Meta description</span> Free certified skill training for single mothers, widows and underprivileged women, with Atos Foundation.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">SDG 5 · Ambattur, Chennai</p>
+    <h2 class="s">Women Empowerment</h2>
+    <p class="tx">Free certified skill training for single mothers, widows and underprivileged women, with Atos Foundation.</p>
+    <p class="lbl">Talk to the Trust 044-26860099</p>
+    <p class="tx"><b class="v">768</b> Women per year (Atos funded)</p>
+    <p class="tx"><b class="v">1,536</b> Proposed reach FY 2026–28</p>
+    <p class="tx">A unit of Anandam Charitable Trust · Supported by our CSR partner</p>
+    <p class="tx">Anandam Women Empowerment, supported by Atos Foundation, runs a free skill-based training programme for single mothers, widows, and underprivileged women in Ambattur, Chennai, working towards SDG 5 — gender equality and the empowerment of all women and girls.</p>
+    <p class="tx">The programme equips women with certified vocational skills, enabling them to earn ₹8,000–₹15,000 per month and achieve financial independence while balancing care-giving responsibilities. The first four-month training programme, which started in April, was completed in July 2026.</p>
+    <p class="tx">With Atos Foundation's CSR support, the programme will train 768 women per year over two years (FY 2026–27 and FY 2027–28), reaching a total of 1,536 beneficiaries through three batches of four-month certified courses annually in Tailoring, Aari Embroidery &amp; Fashion Designing, Computer Literacy, Bakery Unit, and Diaper cum Sanitary Napkin Manufacturing.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">Tailoring Class</h3>
+    <p class="tx">Training women in stitching, garment making, and basic tailoring skills to support self-employment and income generation.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Aari Embroidery</h3>
+    <p class="tx">Providing specialized embroidery training that helps women create decorative designs for sarees, blouses, and fashion wear.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Bakery Unit</h3>
+    <p class="tx">Training women in preparing bakery products such as cakes, snacks, and baked items — all produced for in-house consumption, serving elders, staff, and students across Anandam's education centres and special school.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Computer Literacy</h3>
+    <p class="tx">Teaching basic computer skills, digital knowledge, and office applications to improve confidence and employability.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Fashion Designing</h3>
+    <p class="tx">Introducing women to creative clothing design, pattern making, and modern fashion trends to enhance career opportunities.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Diaper Unit Production</h3>
+    <p class="tx">Providing practical training in diaper cum sanitary napkin and under pad production — all diapers and sanitary napkins produced are used internally within Anandam to support elders, students in our education centre and special school students, ensuring hygiene and timely care.</p>
+    <h2 class="s">Whom we support</h2>
+    <p class="tx">Single mothers of children with special needs, widows, and women from economically weaker sections aged 18–50 years in and around Ambattur, Chennai — where nearly 80% of women are non-working or marginally employed.</p>
+    <h2 class="s">Sustainable model</h2>
+    <p class="tx">All products — bakery items, hygiene products — are consumed within Anandam, ensuring consistent supply. The model runs fully on CSR and donor funding with no dependence on commercial sales.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Six routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <p class="lbl">Programme 02</p>
+    <p class="lbl">Programme 03</p>
+    <p class="lbl">Programme 04</p>
+    <p class="lbl">Programme 05</p>
+    <p class="lbl">Programme 06</p>
+    <p class="lbl">Beneficiaries served within Anandam</p>
+    <p class="tx"><b class="v">100+</b> Senior citizens supported</p>
+    <p class="tx"><b class="v">300+</b> Students benefited</p>
+    <p class="tx"><b class="v">90+</b> Special needs children</p>
+    <p class="lbl">50% → 100% Unit capacity expansion</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">How it is funded</p>
+    <h2 class="s">Training is free for every woman.</h2>
+    <p class="tx">The initiative runs on its CSR partner's funding and the Trust's own resources, so it does not take individual donations.</p>
+    <p class="lbl">Programme contact</p>
+    <p class="lbl">Mrs. Bhageerathy Ramamoorthy</p>
+    <p class="lbl">98418 19889</p>
+    <p class="lbl">Anna Street, Gangai Nagar, Kallikuppam, Chennai – 600 053</p>
+    <p class="lbl">CSR funded by Atos Foundation</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Education Learning · since 2010 Medical care Health · since 2015</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+  </div>
+</section>
+<section class="page" id="p9">
+  <header class="ph">
+    <span class="pn">09 / 40</span>
+    <h1 class="pt">Initiative · hari-goshala</h1>
+    <p class="pp">/initiatives/hari-goshala</p>
+    <p class="pd"><span>Meta description</span> Shelter, fodder and veterinary care for cattle in distress, near Melkondaiyur.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Animal care · since 2021</p>
+    <h2 class="s">Hari Goshala</h2>
+    <p class="tx">Shelter, fodder and veterinary care for cattle in distress, near Melkondaiyur.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">120+</b> Animals cared for</p>
+    <p class="tx"><b class="v">2021</b> Opened</p>
+    <p class="tx">The Goshala began with cattle that had nowhere else to go: injured, abandoned, or too old to be useful to anyone. It now shelters and cares for them near Melkondaiyur.</p>
+    <p class="tx">Where the Trust's other initiatives serve people, this one keeps a promise that care does not stop at the human. Cattle are fed, treated and sheltered for as long as they live.</p>
+    <p class="tx">The Goshala also produces compost and organic inputs for the campus garden, closing a small loop between the animals and the land.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">Six things that happen every day.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">Shelter</h3>
+    <p class="tx">Shaded sheds, clean floors and fresh water, with space to move rather than a tether.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Fodder</h3>
+    <p class="tx">Green fodder, dry hay and supplements, grown partly on the Trust's own land.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Veterinary care</h3>
+    <p class="tx">Regular visits, vaccinations and treatment for injuries and age-related illness.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Rescue</h3>
+    <p class="tx">Cattle found injured or abandoned in the area are brought in and treated.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Compost</h3>
+    <p class="tx">Manure composted and used on the campus garden and given to local farmers.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Community visits</h3>
+    <p class="tx">School groups and volunteers visit to learn how the Goshala works.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">Shelter and daily fodder</h3>
+    <p class="tx">The unglamorous core: clean sheds, water and two feeds a day, every day.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Veterinary care and rescue</h3>
+    <p class="tx">Treatment for injuries, age-related illness and cattle found abandoned nearby.</p>
+    <p class="lbl">Programme 03</p>
+    <h3 class="s">Volunteering and school visits</h3>
+    <p class="tx">Feeding, cleaning and learning — a morning that changes how children see animals.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">Can I visit the Goshala?</p>
+    <p class="tx">Do you accept rescued cattle?</p>
+    <p class="tx">Can I sponsor fodder for a month?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 A week of fodder Green fodder and hay for one animal for a week.</p>
+    <p class="li">₹1,500 A month of care Contributes to one animal's feed and supplements for a month.</p>
+    <p class="li">₹5,000 Veterinary support Contributes towards treatment and vaccination for the herd.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Education Learning · since 2010 Medical care Health · since 2015</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep hari goshala running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p10">
+  <header class="ph">
+    <span class="pn">10 / 40</span>
+    <h1 class="pt">Initiative · comfort-care</h1>
+    <p class="pp">/initiatives/comfort-care</p>
+    <p class="pd"><span>Meta description</span> An upcoming 50+ bedded centre for pain relief, nursing and family support for patients with serious illness. Opening 2027.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Upcoming · opening 2027</p>
+    <h2 class="s">Pain &amp; Palliative Care Centre</h2>
+    <p class="tx">An upcoming 50+ bedded centre for pain relief, nursing and family support for patients with serious illness. Opening 2027.</p>
+    <p class="lbl">Support this initiative 044-26860099</p>
+    <p class="tx"><b class="v">2027</b> Opening 50+</p>
+    <p class="lbl">Beds</p>
+    <p class="tx">When an illness cannot be cured, families are usually offered two choices: a hospital corridor, or a bed at home that nobody is trained to manage. Pain, pressure sores, sleepless nights and a carer who is exhausted by week two are the result.</p>
+    <p class="tx">Anandam's palliative work began inside the Home, with round-the-clock nursing for residents whose illness had gone beyond what a room and a carer could hold. The Pain &amp; Palliative Care Centre is the Trust's next initiative: a 50+ bedded building on the Ambattur campus, opening in 2027.</p>
+    <p class="tx">It is planned so that pain is treated, families are taught what to expect, and nobody spends their last weeks alone. Until the building opens, that care continues inside the Home with a nurse on site and doctors on call.</p>
+    <p class="lbl">What the initiative does</p>
+    <h2 class="s">What the centre is being built to do.</h2>
+    <p class="lbl">01</p>
+    <h3 class="s">Nursing care</h3>
+    <p class="tx">Nurses on duty at all hours for medication, wound care and observation.</p>
+    <p class="lbl">02</p>
+    <h3 class="s">Dementia support</h3>
+    <p class="tx">Structured routines, orientation cues and trained staff for patients with memory loss.</p>
+    <p class="lbl">03</p>
+    <h3 class="s">Palliative support</h3>
+    <p class="tx">Pain management and comfort care for patients with advanced illness.</p>
+    <p class="lbl">04</p>
+    <h3 class="s">Physiotherapy</h3>
+    <p class="tx">Daily mobility work to keep patients moving for as long as possible.</p>
+    <p class="lbl">05</p>
+    <h3 class="s">Family involvement</h3>
+    <p class="tx">Families are welcome at any hour and kept informed of every change.</p>
+    <p class="lbl">06</p>
+    <h3 class="s">Nutrition</h3>
+    <p class="tx">Soft and liquid diets, and feeding support for patients who cannot eat unaided.</p>
+    <p class="lbl">Programmes</p>
+    <h2 class="s">Three routes into the work.</h2>
+    <p class="lbl">Programme 01</p>
+    <h3 class="s">24-hour nursing</h3>
+    <p class="tx">Medication, observation and a person awake and nearby through the night.</p>
+    <p class="lbl">Programme 02</p>
+    <h3 class="s">Dementia and memory care</h3>
+    <p class="tx">Routines, cues and patience for residents living with memory loss.</p>
+    <p class="lbl">Programme 03</p>
+    <h3 class="s">Palliative and end-of-life care</h3>
+    <p class="tx">Comfort, pain relief and family support when cure is no longer the goal.</p>
+    <p class="lbl">In pictures</p>
+    <h2 class="s">A look inside.</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school, the medical centre, the Goshala and this initiative were supplied by Anandam Trust; other images are illustrative. Names are withheld unless the person agrees.</p>
+    <p class="lbl">Questions</p>
+    <h2 class="s">What people ask first.</h2>
+    <p class="tx">When does the centre open?</p>
+    <p class="tx">How is admission decided?</p>
+    <p class="tx">Is there a charge?</p>
+    <p class="tx">Can family stay overnight?</p>
+    <p class="lbl">What it costs</p>
+    <h2 class="s">Fund a real, finite thing.</h2>
+    <p class="li">₹500 A day of nursing Contributes to a day of round-the-clock nursing care.</p>
+    <p class="li">₹1,500 A week of comfort Nursing, medication and meals for one patient for a week.</p>
+    <p class="li">₹5,000 A month of dignity Contributes to a patient's monthly care at the centre.</p>
+    <p class="lbl">Donate to this initiative</p>
+    <p class="tx">Amounts are indicative. The Trust confirms exact utilisation on request.</p>
+    <p class="lbl">Talk to someone</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Admissions</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Email the office</p>
+    <p class="lbl">Keep exploring</p>
+    <h2 class="s">Other initiatives on the campus.</h2>
+    <p class="lbl">All seven</p>
+    <p class="tx">Anandam Home Residential care · since 2003 Education Learning · since 2010 Medical care Health · since 2015</p>
+    <p class="tx">Anandam operates one campus. It has no branches and does not authorise agents to collect donations.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Keep pain &amp; palliative care running this month.</h2>
+    <p class="tx">A monthly gift lets the Trust plan meals, medicines and materials instead of reacting to a shortfall.</p>
+    <p class="lbl">Donate now Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p11">
+  <header class="ph">
+    <span class="pn">11 / 40</span>
+    <h1 class="pt">Impact</h1>
+    <p class="pp">/impact</p>
+    <p class="pd"><span>Meta description</span> 220+ elders at home, 6,500+ students supported, 140,523+ patient visits and 1.2 million meals — the cumulative impact of Anandam Trust, and the stories behind the numbers.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Impact</p>
+    <h2 class="s">Numbers with names behind them.</h2>
+    <p class="tx">Cumulative counts from the day each programme opened. They are not a marketing total — each one is a file in the office, a register at a desk, or a person who is still here.</p>
+    <p class="tx"><b class="v">220+</b> Elders cared for</p>
+    <p class="lbl">Residents supported at the Home since 2003</p>
+    <p class="tx"><b class="v">6,500+</b> Students supported</p>
+    <p class="lbl">School fees, books and free tuition</p>
+    <p class="tx"><b class="v">140,523+</b> Patient visits</p>
+    <p class="lbl">Free consultations at the Medical Care Centre</p>
+    <p class="tx"><b class="v">1.2M+</b> Meals served</p>
+    <p class="lbl">Breakfast, lunch and dinner, every day</p>
+    <p class="tx"><b class="v">600+</b> Women trained</p>
+    <p class="lbl">Tailoring, aari, bakery and computer skills</p>
+    <p class="tx"><b class="v">120+</b> Animals cared for</p>
+    <p class="lbl">Cattle sheltered and treated at Hari Goshala</p>
+    <p class="tx"><b class="v">35+</b> Years of service</p>
+    <p class="lbl">Registered in 1995, serving ever since</p>
+    <p class="tx"><b class="v">140+</b> Team members</p>
+    <p class="lbl">Caretakers, teachers, nurses, therapists, cooks</p>
+    <p class="tx">Figures are cumulative since each programme began and are reviewed annually. Counts differ from a single year’s throughput; the annual report breaks them down by year and by initiative. Where a number cannot be independently verified, the Trust says so rather than rounding up.</p>
+    <p class="lbl">Initiative by initiative</p>
+    <h2 class="s">Where the numbers come from.</h2>
+    <p class="tx">Each initiative keeps its own register. These are the counts that register produces.</p>
+    <h3 class="s">Anandam Home</h3>
+    <p class="tx"><b class="v">110</b> Residents</p>
+    <p class="tx"><b class="v">2003</b> Opened 24,000 sq ft</p>
+    <p class="lbl">Campus</p>
+    <p class="tx"><b class="v">330</b> Meals daily</p>
+    <h3 class="s">Education</h3>
+    <p class="lbl">6,500+ 2010 Started</p>
+    <p class="lbl">Free</p>
+    <p class="lbl">Tuition centre</p>
+    <p class="lbl">6 to 12 Classes</p>
+    <h3 class="s">Medical care</h3>
+    <p class="lbl">140,523+ 2015</p>
+    <p class="lbl">Opened</p>
+    <p class="tx"><b class="v">₹0</b> Consultation fee</p>
+    <p class="lbl">Free</p>
+    <p class="lbl">Medicines</p>
+    <h3 class="s">Special school</h3>
+    <p class="tx"><b class="v">2022</b> Opened Small</p>
+    <p class="lbl">Class size</p>
+    <p class="lbl">On site</p>
+    <p class="lbl">Therapy</p>
+    <p class="lbl">Free</p>
+    <p class="lbl">Fees</p>
+    <h3 class="s">Women Empowerment</h3>
+    <p class="tx"><b class="v">768</b> Women per year (Atos funded)</p>
+    <p class="tx"><b class="v">1,536</b> Proposed reach FY 2026–28</p>
+    <p class="lbl">4 months Certified course</p>
+    <p class="lbl">Batches a year</p>
+    <h3 class="s">Hari Goshala</h3>
+    <p class="lbl">120+ 2021 Opened</p>
+    <p class="lbl">Melkondaiyur</p>
+    <p class="lbl">Location</p>
+    <p class="lbl">Regular</p>
+    <p class="lbl">Vet visits</p>
+    <h3 class="s">Pain &amp; Palliative Care</h3>
+    <p class="tx"><b class="v">2027</b> Opening 50+</p>
+    <p class="lbl">Beds</p>
+    <p class="lbl">24 × 7 Care Free</p>
+    <p class="lbl">Fee</p>
+    <p class="lbl">Stories</p>
+    <h2 class="s">The part a counter cannot hold.</h2>
+    <p class="tx">Names are withheld at the Trust's request. The situations are drawn from programme notes and reviewed by the office.</p>
+    <p class="lbl">All stories</p>
+    <p class="lbl">Education · 4 min</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Senior care · 5 min</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Livelihoods · 4 min</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Special education · 4 min</p>
+    <h3 class="s">The first word</h3>
+    <p class="tx">He was six and had never spoken a word at school. In his second term he asked for water.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Healthcare · 3 min</p>
+    <h3 class="s">Medicines that do not stop at the counter</h3>
+    <p class="tx">A free prescription is only free if the tablets are in the bag and someone checks whether they were taken.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Animal care · 4 min</p>
+    <h3 class="s">A herd not counted in litres</h3>
+    <p class="tx">At Hari Goshala no animal is kept for milk. The only measure is whether it is well.</p>
+    <p class="lbl">Read</p>
+    <p class="lbl">Go deeper</p>
+    <h2 class="s">Ask for the annual report. It has the unedited version.</h2>
+    <p class="tx">Programme counts, audited accounts, donor acknowledgements and the next year’s priorities. The office will send a copy or arrange a visit to see the registers themselves.</p>
+    <p class="lbl">Request the report Book a campus visit</p>
+    <p class="lbl">A note on honest numbers</p>
+    <p class="li">We do not count a person twice in a cumulative figure.</p>
+    <p class="li">We do not quote a cost per meal we cannot substantiate.</p>
+    <p class="li">We do not publish a resident's name or photograph without consent.</p>
+    <p class="li">If a figure changes after audit, we correct it here.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Every number started with one gift.</h2>
+    <p class="tx">Add to the next column in the annual report.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p12">
+  <header class="ph">
+    <span class="pn">12 / 40</span>
+    <h1 class="pt">Donate</h1>
+    <p class="pp">/donate</p>
+    <p class="pd"><span>Meta description</span> Give to Anandam Trust, Chennai: choose the Home, education, medical care, the special school, women's training, the Goshala or pain and palliative care, pick a listed amount and pay by card, UPI or netbanking. 80G receipts issued.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Donate · Chennai</p>
+    <h2 class="s">Choose the exact thing your gift buys.</h2>
+    <p class="tx">One page for the initiatives that take gifts online. Pick the cause that matters to you, choose a listed amount — ₹500 for a school uniform, ₹5,000 for a month of a cow's fodder — and pay in a minute. Every gift is receipted under 80G. Women Empowerment is funded by its CSR partner, so it is not listed here.</p>
+    <p class="tx">80G receipt for every gift Card · UPI · netbanking Paid on CCAvenue's secure page</p>
+    <p class="lbl">The giving desk</p>
+    <h2 class="s">6 ways to help. One minute to give.</h2>
+    <p class="tx">Start with the initiative you care about, then choose what your money funds. Amounts are the Trust's published rates — the same list the office uses at the counter.</p>
+    <p class="tx">Demonstration site — online payment is switched off. The give desk works exactly as it does live, but no CCAvenue page opens and nothing can be charged here.</p>
+    <p class="tx">Home for senior citizens Educational assistance Medical care centre Special school Hari Goshala Pain &amp; palliative care</p>
+    <h2 class="s">Home for senior citizens</h2>
+    <p class="tx">Food, care, medicines and a room of their own for residents at Anna Street, Ambattur.</p>
+    <p class="lbl">What your gift funds Adopt a grandparent for a month</p>
+    <p class="tx">₹3,000 A month of meals, laundry, toiletries and daily care for one resident. Repeat monthly One-time food expenses</p>
+    <p class="tx">₹5,000 A single gift towards the kitchen — rice, dal, oil and vegetables. Food for the whole Home, one day</p>
+    <p class="tx">₹10,000 Three meals cooked and served to every resident for a day. A resident's medical care for a year</p>
+    <p class="tx">₹12,000 Doctor visits, monthly medicines and investigations through the year. Corpus fund — one day of care, every year</p>
+    <p class="tx">₹1,00,000 Held as corpus so that the interest funds one day of the Home each year. Some other amount Your amount Name your own gift. The office will confirm how it is used.</p>
+    <h2 class="s">Your details</h2>
+    <p class="tx">The receipt is issued in this name. Nothing else is stored on this website.</p>
+    <p class="lbl">Name on the receipt *</p>
+    <p class="lbl">Email *</p>
+    <p class="lbl">Mobile *</p>
+    <p class="lbl">PAN (for the 80G receipt) *</p>
+    <p class="tx">Required — the 80G receipt is issued against it. 10 characters, e.g. ABCDE1234F.</p>
+    <p class="lbl">Address</p>
+    <p class="tx">Optional — used by the payment page.</p>
+    <p class="lbl">City</p>
+    <p class="lbl">State</p>
+    <p class="lbl">PIN code</p>
+    <p class="lbl">Occasion date</p>
+    <p class="tx">Optional — a birthday, anniversary or remembrance this gift marks.</p>
+    <p class="lbl">Dedicate or note this gift</p>
+    <p class="tx">I confirm this gift is my own money and I accept the donation terms. Duplicate or failed transactions are refunded to the same account within 7 working days. Payments off on this demo</p>
+    <p class="tx">Indian donations only — the Trust does not hold FCRA registration for foreign gifts. Card, UPI and netbanking are handled entirely on the bank's page; Anandam never sees your card details.</p>
+    <p class="lbl">Your gift</p>
+    <p class="lbl">Demo · payments off</p>
+    <p class="lbl">Adopt a grandparent for a month</p>
+    <p class="lbl">₹3,000 one month</p>
+    <p class="tx">Funds are spent on this programme and receipted in your name.</p>
+    <p class="lbl">Payments off on this demo</p>
+    <p class="li">80G receipt emailed to you</p>
+    <p class="li">Card, UPI (GPay, PhonePe) and netbanking</p>
+    <p class="li">No charges added to your gift</p>
+    <p class="tx">Prefer to give monthly, by UPI or by cheque? Call 9444953268 and the office will set it up.</p>
+    <p class="tx">Payments are processed by CCAvenue on the Trust's merchant account. If money leaves your account without a receipt, call the office within 7 days and it is refunded.</p>
+    <p class="tx">Donations desk 94449 53268 WhatsApp Message us Email anandamtrust2003@gmail.com</p>
+    <p class="lbl">After you press donate</p>
+    <h2 class="s">Three steps, no surprises.</h2>
+    <p class="li">01</p>
+    <h3 class="s">Pick the cause and the amount</h3>
+    <p class="tx">The amount on the button is the amount charged. Nothing is added on top.</p>
+    <p class="li">02</p>
+    <h3 class="s">Pay on CCAvenue's secure page</h3>
+    <p class="tx">Card, UPI (GPay, PhonePe), netbanking and wallets on the Trust's own merchant account. Anandam never sees your card details.</p>
+    <p class="li">03</p>
+    <h3 class="s">Receipt within three working days</h3>
+    <p class="tx">An 80G receipt reaches your email with the initiative you chose, so you know what your gift funded.</p>
+    <p class="lbl">Other ways to give</p>
+    <h2 class="s">If the button is not your way.</h2>
+    <h3 class="s">Monthly standing instruction</h3>
+    <p class="tx">The most useful kind of gift. ₹500 a month covers a resident's meals all year; the office sets up the mandate and sends a receipt each month.</p>
+    <h3 class="s">Bank transfer, cheque or UPI</h3>
+    <p class="tx">Account details are shared by the office on official letterhead, together with the Trust's registration number, so nothing has to be trusted from a website.</p>
+    <h3 class="s">Corporate CSR and named projects</h3>
+    <p class="tx">Programme funding from ₹1,00,000 a year, with quarterly utilisation reports and a site visit for your team.</p>
+    <h3 class="s">Goods and services</h3>
+    <p class="tx">Rice, dal, medicines, fodder, school kits, machines for the tailoring unit, or professional time.</p>
+    <p class="tx">Corporate giving Give in memory or in celebration Volunteer instead</p>
+    <p class="lbl">Where the money goes</p>
+    <h2 class="s">Receipted, reported, audited.</h2>
+    <p class="li">Anandam Trust is a registered public charitable trust in Chennai, serving since 1995.</p>
+    <p class="li">Gifts are pooled into the initiative you choose and spent on its running costs — food, medicines, teaching, fodder or staff.</p>
+    <p class="li">80G receipts carry the registration details; the office confirms current validity before you rely on it for your return.</p>
+    <p class="li">Utilisation summaries are shared on request, and the Trust's accounts are audited annually.</p>
+    <p class="tx">No individual or agency is authorised to collect donations on the Trust's behalf. Please give only through this page, the office, or its verified channels.</p>
+    <p class="lbl">Donation questions</p>
+    <h2 class="s">Before you give.</h2>
+    <p class="tx">How is my donation used?</p>
+    <p class="tx">Is my donation tax deductible?</p>
+    <p class="tx">Can I set up a monthly gift?</p>
+    <p class="tx">Can I choose what my money funds?</p>
+    <p class="tx">Do you accept foreign donations?</p>
+    <p class="tx">Will I get a receipt?</p>
+    <p class="tx">Which cards and payment methods work online?</p>
+    <p class="lbl">Donations desk</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Corporate &amp; CSR</p>
+    <p class="lbl">Bhageerathy Ramamoorthy 9841819889</p>
+    <p class="tx">10.00 AM – 5.00 PM, Monday to Saturday. Landline 044-26860099.</p>
+    <p class="tx">Payments are processed by CCAvenue on the Trust's merchant account. If money leaves your account and no receipt arrives, call the office within 7 days and the transaction is refunded. Foreign donations are not accepted — the Trust does not hold FCRA registration.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Monthly giving is what lets us plan.</h2>
+    <p class="tx">A standing instruction of ₹500 a month covers a resident's meals all year. Set it up with one phone call.</p>
+    <p class="lbl">Talk to the office See the seven initiatives</p>
+  </div>
+</section>
+<section class="page" id="p13">
+  <header class="ph">
+    <span class="pn">13 / 40</span>
+    <h1 class="pt">Get involved</h1>
+    <p class="pp">/get-involved</p>
+    <p class="pd"><span>Meta description</span> Donate, volunteer a skill, partner as a company, celebrate an occasion, give in kind or share a story. Every route ends in the same place: a functioning campus.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Get involved</p>
+    <h2 class="s">You do not need to be rich. You need to choose.</h2>
+    <p class="tx">Six routes into the same work. Pick the one that fits your money, your time, or your diary — and if none fits, call the office and say so.</p>
+    <p class="lbl">Donate Volunteer</p>
+    <p class="lbl">Pick a route</p>
+    <h2 class="s">Six ways in.</h2>
+    <p class="tx">Each one has a different cost and a different commitment. All of them are useful; some are useful every week.</p>
+    <p class="lbl">01 · Money</p>
+    <h2 class="s">Give once or monthly</h2>
+    <p class="tx">Fund meals, medicines, school kits or a trainee's materials. Every gift is receipted, and monthly giving is what keeps the kitchen running.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">02 · Time</p>
+    <h2 class="s">Volunteer a skill</h2>
+    <p class="tx">Teach maths on a Sunday, sing with the residents, take photographs, fix a machine, or run a mock interview for a Class 12 student.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">03 · CSR</p>
+    <h2 class="s">Partner as a company</h2>
+    <p class="tx">Adopt a programme, fund a room, or send a team for a structured volunteering day. 80G receipts and utilisation reports provided.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">04 · Occasions</p>
+    <h2 class="s">Celebrate with us</h2>
+    <p class="tx">Mark a birthday, anniversary or remembrance by sponsoring a meal, a festival or a day at the Home. We will send photographs.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">05 · Goods</p>
+    <h2 class="s">Give in kind</h2>
+    <p class="tx">Rice, dal, cooking oil, toiletries, stationery, cloth, fodder. Call first so we can tell you what is actually short this week.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">06 · Voice</p>
+    <h2 class="s">Spread the word</h2>
+    <p class="tx">Share a story, invite us to your community group, or ask your employer to match your gift. Awareness is the cheapest donation there is.</p>
+    <p class="lbl">Continue</p>
+    <p class="lbl">What happens next</p>
+    <h2 class="s">No form disappears into a void.</h2>
+    <p class="li">Step 1</p>
+    <h3 class="s">You write</h3>
+    <p class="tx">One short form, or a phone call. You tell us what you can offer and when.</p>
+    <p class="li">Step 2</p>
+    <h3 class="s">We call</h3>
+    <p class="tx">The office calls within two working days to confirm the details and any verification needed.</p>
+    <p class="li">Step 3</p>
+    <h3 class="s">You start</h3>
+    <p class="tx">A date, a task and a named person to report to. Volunteers are briefed, not left to wander.</p>
+    <p class="li">Step 4</p>
+    <h3 class="s">We tell you</h3>
+    <p class="tx">A short note afterwards — what your time or money did, in numbers.</p>
+    <p class="tx">Not sure where you fit?</p>
+    <h2 class="s">Tell us what you actually have.</h2>
+    <p class="tx">A Sunday morning. A car for hospital runs. Tamil translation. Accounting. A camera. Fifty kilos of rice. Most of it is on the list somewhere.</p>
+    <p class="lbl">044-26860099 WhatsApp the office</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p14">
+  <header class="ph">
+    <span class="pn">14 / 40</span>
+    <h1 class="pt">Volunteer</h1>
+    <p class="pp">/volunteer</p>
+    <p class="pd"><span>Meta description</span> Volunteer with Anandam Trust in Ambattur, Chennai: tuition teaching, weekend companionship, medical support, skills training, goshala mornings and remote professional work.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Volunteer</p>
+    <h2 class="s">Two hours a week is not a small thing.</h2>
+    <p class="tx">It is one child who stops falling behind, one resident who has someone to talk to on a Saturday, one trainee who learns to price her work properly.</p>
+    <p class="lbl">Open roles</p>
+    <h2 class="s">What we actually need.</h2>
+    <h3 class="s">Tuition teacher</h3>
+    <p class="lbl">2 hours a week</p>
+    <p class="tx">Maths, science or English for Classes 6 to 12. Sunday doubt sessions especially need volunteers.</p>
+    <p class="tx">Ambattur campus Degree or final-year student; Tamil or English</p>
+    <h3 class="s">Weekend companion</h3>
+    <p class="lbl">2–3 hours, Saturday</p>
+    <p class="tx">Sit with residents, read the paper aloud, play carrom, or bring a guitar if you have one.</p>
+    <p class="tx">The Home No qualification; patience and a police verification</p>
+    <h3 class="s">Medical volunteer</h3>
+    <p class="lbl">One clinic session a month</p>
+    <p class="tx">Doctors, nurses and pharmacists to support the outpatient clinic and health camps.</p>
+    <p class="tx">Medical Care Centre Valid registration with the relevant council</p>
+    <h3 class="s">Goshala helper</h3>
+    <p class="lbl">One morning a month</p>
+    <p class="tx">Feeding, cleaning, grooming and, in the school holidays, helping with group visits.</p>
+    <p class="lbl">Melkondaiyur Physical fitness; tetanus vaccination advised</p>
+    <h3 class="s">Professional skills</h3>
+    <p class="lbl">Project based</p>
+    <p class="tx">Accounting, legal, design, photography, web, translation into Tamil, or grant writing.</p>
+    <p class="lbl">Remote or campus Portfolio or reference</p>
+    <p class="tx">Work with residents and children is subject to identity verification and a short safeguarding briefing. Volunteers are never alone with a beneficiary on a first visit, and photographs of residents or children are never taken without written consent.</p>
+    <h2 class="s">Offer your time</h2>
+    <p class="tx">Submitting this does not commit you. The office calls to discuss first.</p>
+    <p class="lbl">Your name *</p>
+    <p class="lbl">Email *</p>
+    <p class="lbl">Phone *</p>
+    <p class="tx">Role you are interested in * Please choose… Tuition teacher Weekend companion Medical volunteer Skills trainer Goshala helper Professional skills (remote) Not sure — tell me what is needed</p>
+    <p class="tx">When are you usually free?</p>
+    <p class="tx">Anything we should know?</p>
+    <p class="tx">I understand that work with residents and children requires identity verification and a safeguarding briefing. Offer my time</p>
+    <p class="tx">Prefer to talk? Call 044-26860099, 10.00 AM – 5.00 PM, Monday to Saturday.</p>
+    <p class="lbl">What volunteers say</p>
+    <p class="tx">I volunteer on Sundays for the doubt sessions. The children ask better questions than my college students did.</p>
+    <p class="lbl">A volunteer teacher</p>
+    <p class="lbl">What we ask</p>
+    <p class="tx">Turn up when you said you would. The children notice absence more than they notice the syllabus.</p>
+    <p class="lbl">Tuition centre coordinator</p>
+    <p class="lbl">What you get</p>
+    <p class="tx">A briefing, a named contact, and a short note afterwards on what your time did.</p>
+    <p class="lbl">The office</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Bring a skill we do not have.</h2>
+    <p class="tx">Photography, translation, accounting, legal advice or a Saturday music class — all of it is welcome, and none of it requires a qualification.</p>
+    <p class="lbl">Ask what is needed Give instead</p>
+  </div>
+</section>
+<section class="page" id="p15">
+  <header class="ph">
+    <span class="pn">15 / 40</span>
+    <h1 class="pt">Celebrate</h1>
+    <p class="pp">/celebrate</p>
+    <p class="pd"><span>Meta description</span> Mark a birthday, anniversary or remembrance by sponsoring a meal, a festival or a day at Anandam Trust. Photographs and a receipt are sent afterwards.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Celebrate</p>
+    <h2 class="s">Mark the day somewhere it will be felt.</h2>
+    <p class="tx">A birthday that funds a week of meals. A wedding anniversary that puts a school kit in a child's hands. We will send you photographs — with consent — and a receipt.</p>
+    <p class="lbl">Six ideas</p>
+    <h2 class="s">Choose the size of the gesture.</h2>
+    <h3 class="s">Sponsor a meal day</h3>
+    <p class="tx">Three meals for every resident, on the date of your choice. The kitchen adds a sweet on the day.</p>
+    <p class="lbl">from ₹2,500</p>
+    <h3 class="s">Fund a festival</h3>
+    <p class="tx">Pongal, Deepavali or Christmas — decorations, a special meal and a small gift for each resident.</p>
+    <p class="lbl">from ₹15,000</p>
+    <h3 class="s">A school kit in someone's name</h3>
+    <p class="tx">Books, uniform and stationery for a child starting the academic year.</p>
+    <p class="lbl">from ₹500</p>
+    <h3 class="s">Remember someone</h3>
+    <p class="tx">A donation in memory of a family member, with a quiet acknowledgement sent to the family.</p>
+    <p class="lbl">any amount</p>
+    <h3 class="s">Bring your family</h3>
+    <p class="tx">Spend two hours at the Home on a Saturday. Please book ahead so the staff can plan.</p>
+    <p class="lbl">no cost</p>
+    <h3 class="s">Send a festal hamper</h3>
+    <p class="tx">Bakery boxes or aari work from the Women Empowerment initiative, ordered in advance for the season.</p>
+    <p class="lbl">from ₹750</p>
+    <p class="tx">Prices are indicative; the office confirms the exact amount for your date. Photographs of residents and children are only shared with written consent and never on social media without a separate agreement.</p>
+    <p class="lbl">How it works</p>
+    <p class="lbl">Tell us the date</p>
+    <p class="tx">And how many people you are marking it with.</p>
+    <p class="lbl">We confirm the plan</p>
+    <p class="tx">Cost, menu, gifts and what consent allows.</p>
+    <p class="lbl">You get the proof</p>
+    <p class="tx">Receipt, photographs and a short note on the day.</p>
+    <h2 class="s">Plan an occasion</h2>
+    <p class="tx">Tell us the date and the occasion; the office will call to arrange it.</p>
+    <p class="lbl">Your name *</p>
+    <p class="lbl">Email *</p>
+    <p class="lbl">Phone</p>
+    <p class="tx">Optional, but faster for admissions and donations.</p>
+    <p class="tx">What is this about? Please choose… General enquiry Admission to the Home Education or tuition Medical care Special School Women Empowerment Goshala visit Donating Volunteering Corporate partnership Media</p>
+    <p class="lbl">Message *</p>
+    <p class="tx">I agree that Anandam Trust may contact me about this enquiry. We never share your details with anyone else. Send message Or call 044-26860099</p>
+    <p class="tx">Or call the donations desk on 9444953268.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">A day that keeps going after the cake.</h2>
+    <p class="tx">Festival sponsorships are the easiest way to give once a year and see exactly what it paid for.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p16">
+  <header class="ph">
+    <span class="pn">16 / 40</span>
+    <h1 class="pt">CSR partnerships</h1>
+    <p class="pp">/csr</p>
+    <p class="pd"><span>Meta description</span> Adopt a programme, fund a room or bring a team for a volunteering day at Anandam Trust, Chennai. 80G receipts and utilisation reports.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Corporate &amp; CSR</p>
+    <h2 class="s">A partnership with a paper trail.</h2>
+    <p class="tx">Companies fund a programme, a room or a day of volunteering. In return they get a signed agreement, receipts, a plan with milestones and a report that says what happened.</p>
+    <p class="tx">80G receipts Quarterly utilisation report Site visit for your team</p>
+    <p class="lbl">Three structures</p>
+    <h2 class="s">Pick the scale that fits your budget.</h2>
+    <h3 class="s">Adopt a programme</h3>
+    <p class="lbl">From ₹1,00,000 a year</p>
+    <p class="tx">Fund one initiative's recurring costs — medicines, tuition or trainee materials — with a named utilisation report each quarter.</p>
+    <p class="li">Quarterly utilisation report</p>
+    <p class="li">80G receipt Site visit for your team</p>
+    <p class="li">Logo on the programme page with consent</p>
+    <p class="lbl">Structure 01</p>
+    <h3 class="s">Fund a room</h3>
+    <p class="lbl">From ₹5,00,000 once</p>
+    <p class="tx">A therapy room, a ward, a kitchen upgrade or the palliative care building fund. Naming is discussed with the Trust.</p>
+    <p class="li">Project brief and milestones</p>
+    <p class="li">Signed agreement and receipts</p>
+    <p class="li">Completion report with photographs</p>
+    <p class="li">Plaque with consent</p>
+    <p class="lbl">Structure 02</p>
+    <h3 class="s">Team volunteering day</h3>
+    <p class="lbl">From ₹25,000</p>
+    <p class="tx">A structured half-day for 10–30 employees: painting, gardening, packing kits, or a skills workshop for students.</p>
+    <p class="li">Plan agreed in advance</p>
+    <p class="li">Materials and lunch included</p>
+    <p class="li">Safeguarding briefing</p>
+    <p class="li">Photographs and a short report</p>
+    <p class="lbl">Structure 03</p>
+    <p class="lbl">The process</p>
+    <p class="tx"><b class="v">1.</b> Enquiry and a call with the Managing Trustee</p>
+    <p class="tx"><b class="v">2.</b> Scope agreed: programme, amount, deliverables</p>
+    <p class="tx"><b class="v">3.</b> Written agreement and transfer</p>
+    <p class="li">4. Milestones, photographs and a utilisation report</p>
+    <p class="tx"><b class="v">5.</b> Optional staff volunteering day</p>
+    <p class="lbl">What we will not do</p>
+    <p class="li">No photographs of residents or children in your collateral without written consent</p>
+    <p class="li">No logo placement that implies endorsement of a product</p>
+    <p class="li">No fee or commission on any gift</p>
+    <p class="li">No unspent funds held without written agreement</p>
+    <p class="tx">Foreign contributions require FCRA registration, which the Trust does not currently hold. Indian subsidiaries of foreign companies can give from within India.</p>
+    <h2 class="s">Start a conversation</h2>
+    <p class="tx">Tell us your budget and what your team cares about. We will suggest something that actually fits.</p>
+    <p class="lbl">Your name *</p>
+    <p class="lbl">Email *</p>
+    <p class="lbl">Phone</p>
+    <p class="tx">Optional, but faster for admissions and donations.</p>
+    <p class="tx">What is this about? Please choose… General enquiry Admission to the Home Education or tuition Medical care Special School Women Empowerment Goshala visit Donating Volunteering Corporate partnership Media</p>
+    <p class="lbl">Message *</p>
+    <p class="tx">I agree that Anandam Trust may contact me about this enquiry. We never share your details with anyone else. Send message Or call 044-26860099</p>
+    <p class="lbl">Managing Trustee</p>
+    <p class="lbl">Bhageerathy Ramamoorthy 9841819889 Governance and trustees</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">One room, funded once, changes a decade of care.</h2>
+    <p class="tx">The palliative care building fund and the therapy rooms are the projects most in need of a single committed partner.</p>
+    <p class="lbl">Request the project brief See the impact</p>
+  </div>
+</section>
+<section class="page" id="p17">
+  <header class="ph">
+    <span class="pn">17 / 40</span>
+    <h1 class="pt">Contact</h1>
+    <p class="pp">/contact</p>
+    <p class="pd"><span>Meta description</span> Anandam Trust, Anna Street, Gangai Nagar, Kallikuppam, Ambattur, Chennai 600053. Call 044-26860099, 10.00 AM to 5.00 PM, Monday to Saturday.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Contact</p>
+    <h2 class="s">Come and see the campus.</h2>
+    <p class="tx">The office answers the phone between 10.00 AM and 5.00 PM, Monday to Saturday; WhatsApp is picked up at any hour, every day. Visits are hosted on weekday mornings — please call first so someone is free.</p>
+    <h2 class="s">The campus</h2>
+    <p class="lbl">Anandam Trust</p>
+    <p class="lbl">Anna Street, Gangai Nagar</p>
+    <p class="lbl">Kallikuppam, Ambattur</p>
+    <p class="lbl">Chennai – 600053, Tamil Nadu</p>
+    <p class="lbl">044-26860099 anandamtrust2003@gmail.com</p>
+    <p class="tx"><b class="v">10.00</b> AM – 5.00 PM, Monday to Saturday</p>
+    <p class="tx">Visitors welcome in the same hours; Sundays by arrangement.</p>
+    <p class="lbl">Open in Maps WhatsApp</p>
+    <p class="tx">WhatsApp opens at any hour, every day of the week — the message is read the same day, evenings and Sundays included. The phone above stays on office hours.</p>
+    <p class="lbl">Admissions — the Home</p>
+    <p class="tx">Elders who need a home, and families asking on their behalf.</p>
+    <p class="lbl">K. Narayanan 9841001925 Sumathi Santhanam 9043079205</p>
+    <p class="lbl">Donations</p>
+    <p class="tx">One-off gifts, monthly giving, 80G receipts and utilisation statements.</p>
+    <p class="tx">Parvathy Balakrishnan 9444953268 Jayanthi Ravindran 9710446131</p>
+    <p class="lbl">Corporate &amp; CSR</p>
+    <p class="tx">Programme adoption, room funding and team volunteering days.</p>
+    <p class="lbl">Bhageerathy Ramamoorthy 9841819889</p>
+    <h2 class="s">Social channels</h2>
+    <p class="tx">The Trust is consolidating its social handles. Until they are published here, please use the phone, WhatsApp or email above — those channels are staffed and answered. The icons in the footer link back to this section rather than to unverified accounts.</p>
+    <p class="lbl">Write to us</p>
+    <h2 class="s">What can we help with?</h2>
+    <p class="tx">All fields marked with an asterisk are required. Your details are kept only to answer this enquiry.</p>
+    <p class="lbl">Your name *</p>
+    <p class="lbl">Email *</p>
+    <p class="lbl">Phone</p>
+    <p class="tx">Optional, but faster for admissions and donations.</p>
+    <p class="tx">What is this about? Please choose… General enquiry Admission to the Home Education or tuition Medical care Special School Women Empowerment Goshala visit Donating Volunteering Corporate partnership Media</p>
+    <p class="lbl">Message *</p>
+    <p class="tx">I agree that Anandam Trust may contact me about this enquiry. We never share your details with anyone else. Send message Or call 044-26860099</p>
+    <h3 class="s">Arranging a visit</h3>
+    <p class="tx">Weekday mornings, 10.00 AM to 12.00 PM. Groups of more than five should call a week ahead. Please do not photograph residents or children without written consent.</p>
+    <h3 class="s">Raising a concern</h3>
+    <p class="tx">If you have a concern about the care of a resident, a safeguarding issue, or the conduct of a volunteer, write to the Managing Trustee at anandam@anandamtrust.org or call 9841819889. Concerns are acknowledged within two working days.</p>
+    <p class="tx">In a medical emergency, call 108 (Tamil Nadu ambulance service) or go to the nearest government hospital. Anandam’s clinic is an outpatient facility, not an emergency department.</p>
+    <p class="lbl">Open the exact location in Google Maps →</p>
+    <p class="tx">A static illustration, not a live map — no third-party tracking loads on this page. The link opens Google Maps in a new tab.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The phone is the fastest route.</h2>
+    <p class="tx">For admissions, donations and visits, a two-minute call usually answers what an email takes a day to.</p>
+    <p class="lbl">Call 044-26860099 Donate instead</p>
+  </div>
+</section>
+<section class="page" id="p18">
+  <header class="ph">
+    <span class="pn">18 / 40</span>
+    <h1 class="pt">Gallery</h1>
+    <p class="pp">/gallery</p>
+    <p class="pd"><span>Meta description</span> Photographs from the seven initiatives of Anandam Trust: the Home, the tuition centre, the clinic, the special school, the Women Empowerment initiative, Hari Goshala and the campus.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Gallery</p>
+    <h2 class="s">Ordinary days, in pictures.</h2>
+    <p class="tx">The kitchen at one o'clock, the clinic at nine, the tailoring room mid-batch. No staged handovers — just the campus doing its work.</p>
+    <p class="tx">Most of these are the Trust's own photographs. The photographs of the Home for senior citizens, the education centre, the special school, the medical centre and the Women Empowerment initiative were supplied by Anandam Trust and show its own residents, students, patients and rooms; a few older tiles remain illustrative stock, used while its wider archive is catalogued. See the image credits page for sources and licences.</p>
+    <p class="tx">All 46 Home 9 Education 15 Health 12 Women 6 Goshala 3 Campus 1</p>
+    <p class="lbl">Showing 46 of 46 photographs</p>
+    <p class="tx">Morning pranam, before the day begins The library corner, open all day Chess after breakfast The women's ward The men's ward Morning care, bed by bed Physiotherapy, twice a week The clinic desk The afternoon batch Evening tuition Computer class The reading room The evening snack Poem of the week The team at the door A consultation Writing the prescription The reception counter The dispensary window Medicines at the window Physiotherapy The scan room A camp in Kallikuppam At the front of the class Under the alphabet chart The sensory room A turn with the hoop Colouring a tree One to one at the desk Craft hour The computer row A drum lesson Annual Day, 23rd year The tailoring room Aari work, in the round The bakery unit's morning bake A fashion designing session The diaper unit The herd at Melkondaiyur Fodder, grown and bought A school visit Comfort care at the Home Night shift A room with a view of the courtyard Palliative support The campus on Padi Main Road</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Come and see it in person.</h2>
+    <p class="tx">The office arranges campus visits on weekday mornings. Residents and children are not a display, so visits are hosted, not self-guided.</p>
+    <p class="lbl">Arrange a visit Volunteer instead</p>
+  </div>
+</section>
+<section class="page" id="p19">
+  <header class="ph">
+    <span class="pn">19 / 40</span>
+    <h1 class="pt">News &amp; updates</h1>
+    <p class="pp">/news</p>
+    <p class="pd"><span>Meta description</span> Programme updates, fundraising appeals, events and reports from Anandam Trust, Ambattur, Chennai.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Newsroom</p>
+    <h2 class="s">What the campus is up to.</h2>
+    <p class="tx">Short programme updates, appeals and reports from the office. Written for donors who want specifics, not slogans.</p>
+    <p class="lbl">All Programmes Fundraising Events Reports</p>
+    <p class="lbl">Programmes 18 November 2026</p>
+    <h2 class="s">Pain &amp; Palliative Care Centre: 50+ beds, design under way</h2>
+    <p class="tx">The Trust's next initiative will provide pain relief, nursing and family support for patients with serious illness — 50+ beds, opening in 2027.</p>
+    <p class="lbl">Read the update</p>
+    <p class="lbl">Programmes · 2 Oct 2026</p>
+    <h2 class="s">A second therapy room at the Special School</h2>
+    <p class="tx">A donated room has been fitted out for occupational therapy, easing the waiting list for sensory and motor support.</p>
+    <p class="lbl">Programmes · 12 Sept 2026</p>
+    <h2 class="s">Comfort Care Centre completes two years</h2>
+    <p class="tx">Two years of round-the-clock nursing, dementia support and palliative care — and what the team has learned.</p>
+    <p class="lbl">Programmes · 1 Sept 2026</p>
+    <h2 class="s">Board exam revision classes begin for Classes 10 and 12</h2>
+    <p class="tx">Evening revision batches, model papers and one-to-one doubt sessions run until the public examinations in March.</p>
+    <p class="lbl">Fundraising · 20 Aug 2026</p>
+    <h2 class="s">Monsoon fodder appeal for Hari Goshala</h2>
+    <p class="tx">Green fodder becomes scarce and expensive between October and December. The Goshala is stockpiling hay now.</p>
+    <p class="lbl">Events · 5 Aug 2026</p>
+    <h2 class="s">Deepavali orders open at the Women Empowerment initiative</h2>
+    <p class="tx">Aari blouses, gift hampers and bakery boxes made by trainees — order before the first week of October.</p>
+    <p class="lbl">Events · 15 Jul 2026</p>
+    <h2 class="s">Health camp covers four streets in Kallikuppam</h2>
+    <p class="tx">Blood pressure, sugar and vision screening, with follow-up appointments booked on the spot.</p>
+    <p class="lbl">Reports · 30 Jun 2026</p>
+    <h2 class="s">Annual report 2025–26 published</h2>
+    <p class="tx">Programme numbers, audited accounts and the year's priorities, available from the Trust office.</p>
+    <p class="lbl">Monthly letter</p>
+    <h2 class="s">Prefer it as one letter a month?</h2>
+    <p class="tx">The newsletter collects the month’s updates, with the numbers behind them.</p>
+    <p class="lbl">Read past issues</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p20">
+  <header class="ph">
+    <span class="pn">20 / 40</span>
+    <h1 class="pt">News · palliative-centre-design</h1>
+    <p class="pp">/news/palliative-centre-design</p>
+    <p class="pd"><span>Meta description</span> The Trust's next initiative will provide pain relief, nursing and family support for patients with serious illness — 50+ beds, opening in 2027.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The Pain &amp; Palliative Care Centre planned for 2027 has moved from intention to drawings. Architects have designed a four-storey brick and concrete building with planted terraces and a shaded deck at the top, sized for 50+ beds.</p>
+    <p class="tx">The centre will provide pain and symptom management, respite for families caring at home, and end-of-life care for people who would otherwise spend their last weeks in a general ward.</p>
+    <p class="tx">Until it opens, palliative support continues inside the Home. Donors who want to contribute to the building fund can call the office on 044-26860099.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years Programmes Board exam revision classes begin for Classes 10 and 12</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p21">
+  <header class="ph">
+    <span class="pn">21 / 40</span>
+    <h1 class="pt">News · special-school-therapy-room</h1>
+    <p class="pp">/news/special-school-therapy-room</p>
+    <p class="pd"><span>Meta description</span> A donated room has been fitted out for occupational therapy, easing the waiting list for sensory and motor support.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The Special School has converted a storeroom into a second therapy room, fitted with a sensory corner, a therapy mat and storage for the school's teaching aids.</p>
+    <p class="tx">The new room halves the waiting time for occupational therapy sessions. Children who were seen once a fortnight can now be seen weekly.</p>
+    <p class="tx">The school still needs a part-time occupational therapist. Anyone qualified and interested can contact the office.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes Comfort Care Centre completes two years Programmes Board exam revision classes begin for Classes 10 and 12</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p22">
+  <header class="ph">
+    <span class="pn">22 / 40</span>
+    <h1 class="pt">News · comfort-care-two-years</h1>
+    <p class="pp">/news/comfort-care-two-years</p>
+    <p class="pd"><span>Meta description</span> Two years of round-the-clock nursing, dementia support and palliative care — and what the team has learned.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The Comfort Care Centre opened in 2024 for elders who need continuous care and cannot afford a private nursing home. Two years on, it is full, and the waiting list is the clearest argument for the 50+ bedded Pain &amp; Palliative Care Centre.</p>
+    <p class="tx">The team's biggest lesson has been about families: staying in touch daily, not only at discharge, prevents most of the crises that bring residents back to hospital.</p>
+    <p class="tx">A family room, where relatives can stay overnight, is used almost every night.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Board exam revision classes begin for Classes 10 and 12</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p23">
+  <header class="ph">
+    <span class="pn">23 / 40</span>
+    <h1 class="pt">News · board-exam-revision</h1>
+    <p class="pp">/news/board-exam-revision</p>
+    <p class="pd"><span>Meta description</span> Evening revision batches, model papers and one-to-one doubt sessions run until the public examinations in March.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The tuition centre has started its annual revision programme for Class 10 and Class 12 students. Batches run six evenings a week, with model papers every Saturday and individual doubt sessions on Sundays.</p>
+    <p class="tx">Last year's revision programme was attended by students from nine schools in and around Ambattur. Attendance is free and open to students already enrolled at the centre.</p>
+    <p class="tx">Volunteers who can teach maths, science or English for two hours a week are welcome. Call the office to be added to the roster.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p24">
+  <header class="ph">
+    <span class="pn">24 / 40</span>
+    <h1 class="pt">News · goshala-monsoon-fodder</h1>
+    <p class="pp">/news/goshala-monsoon-fodder</p>
+    <p class="pd"><span>Meta description</span> Green fodder becomes scarce and expensive between October and December. The Goshala is stockpiling hay now.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">Every monsoon the price of green fodder rises and the supply becomes unreliable. The Goshala is buying dry hay in advance so that the herd's feed does not depend on the week's market.</p>
+    <p class="tx">A donation of ₹5,000 covers roughly a month of fodder for one animal. Recurring monthly support is more useful than a single large gift, because the herd eats every day.</p>
+    <p class="tx">Fodder can also be donated in kind. Call the office to arrange delivery to the Goshala near Melkondaiyur.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p25">
+  <header class="ph">
+    <span class="pn">25 / 40</span>
+    <h1 class="pt">News · deepavali-orders</h1>
+    <p class="pp">/news/deepavali-orders</p>
+    <p class="pd"><span>Meta description</span> Aari blouses, gift hampers and bakery boxes made by trainees — order before the first week of October.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The Women Empowerment initiative is taking Deepavali orders for aari work, tailored garments and bakery hampers. Every order is produced by trainees and graduates, who are paid for the pieces they complete.</p>
+    <p class="tx">Orders can be placed at the campus in Ambattur or by calling 044-26860099. Bulk orders for companies are welcome and can be invoiced.</p>
+    <p class="tx">Last date for orders is the first week of October, so that the work can be finished without pushing the trainees past their class hours.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p26">
+  <header class="ph">
+    <span class="pn">26 / 40</span>
+    <h1 class="pt">News · kallikuppam-health-camp</h1>
+    <p class="pp">/news/kallikuppam-health-camp</p>
+    <p class="pd"><span>Meta description</span> Blood pressure, sugar and vision screening, with follow-up appointments booked on the spot.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">A one-day health camp in Kallikuppam screened residents for blood pressure, blood sugar and vision, and referred patients needing further investigation to the Medical Care Centre.</p>
+    <p class="tx">The camp was staffed by the centre's doctor and nurses, with volunteers handling registration and translation. Follow-up appointments were booked before people left.</p>
+    <p class="tx">Camps are held every few months in different streets around the campus. Local self-help groups can request one by calling the office.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p27">
+  <header class="ph">
+    <span class="pn">27 / 40</span>
+    <h1 class="pt">News · annual-report-2025-26</h1>
+    <p class="pp">/news/annual-report-2025-26</p>
+    <p class="pd"><span>Meta description</span> Programme numbers, audited accounts and the year's priorities, available from the Trust office.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">Illustrative photograph.</p>
+    <p class="tx">The Trust's annual report for 2025–26 is now available. It covers programme numbers, audited accounts, donor acknowledgements and the plans for the Palliative Care Centre.</p>
+    <p class="tx">The report is printed in limited numbers. To request a copy, write to anandamtrust2003@gmail.com or call 044-26860099.</p>
+    <p class="tx">Donors who need a receipt or a utilisation statement for a specific gift can request one from the office at any time.</p>
+    <p class="tx">Want to help with this? The office can tell you exactly what is short this week.</p>
+    <p class="lbl">Donate Contact</p>
+    <p class="lbl">More updates</p>
+    <p class="tx">Programmes Pain &amp; Palliative Care Centre: 50+ beds, design under way Programmes A second therapy room at the Special School Programmes Comfort Care Centre completes two years</p>
+    <p class="lbl">All news</p>
+    <h2 class="s">Get the monthly letter</h2>
+    <p class="tx">Programme updates and honest numbers, once a month.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p28">
+  <header class="ph">
+    <span class="pn">28 / 40</span>
+    <h1 class="pt">Stories</h1>
+    <p class="pp">/stories</p>
+    <p class="pd"><span>Meta description</span> A teacher who came back, a room with a name on the door, the first word spoken — long-form stories from Anandam Trust's seven programmes.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Stories</p>
+    <h2 class="s">What change actually looks like.</h2>
+    <p class="tx">Not campaigns — Tuesdays. These are written from programme notes, with names withheld at the Trust's request.</p>
+    <p class="lbl">Featured · Education</p>
+    <h2 class="s">The teacher who came back</h2>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Read the story 4 min read</p>
+    <p class="lbl">Senior care · 5 min</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Read →</p>
+    <p class="lbl">Livelihoods · 4 min</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">Read →</p>
+    <p class="lbl">Special education · 4 min</p>
+    <h3 class="s">The first word</h3>
+    <p class="tx">He was six and had never spoken a word at school. In his second term he asked for water.</p>
+    <p class="lbl">Read →</p>
+    <p class="lbl">Healthcare · 3 min</p>
+    <h3 class="s">Medicines that do not stop at the counter</h3>
+    <p class="tx">A free prescription is only free if the tablets are in the bag and someone checks whether they were taken.</p>
+    <p class="lbl">Read →</p>
+    <p class="lbl">Animal care · 4 min</p>
+    <h3 class="s">A herd not counted in litres</h3>
+    <p class="tx">At Hari Goshala no animal is kept for milk. The only measure is whether it is well.</p>
+    <p class="lbl">Read →</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p29">
+  <header class="ph">
+    <span class="pn">29 / 40</span>
+    <h1 class="pt">Story · the-teacher-who-came-back</h1>
+    <p class="pp">/stories/the-teacher-who-came-back</p>
+    <p class="pd"><span>Meta description</span> She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">The classroom is the same one she remembers: green boards, tube lights that hum, a window that lets in the noise of the street. What has changed is where she stands in it.</p>
+    <p class="tx">She came to the tuition centre in Class 8, sent by a mother who could not help with homework and did not pretend otherwise. Her father drove an auto. There were three children and one income, and the arithmetic of school fees was done at the kitchen table every June.</p>
+    <p class="tx">She was good at maths. It took a teacher two weeks to notice, because for the first fortnight she barely spoke. Once she started asking questions, she did not stop.</p>
+    <p class="tx">The Trust paid her school fees from Class 9. She cleared her board examinations, took a degree in mathematics, and began teaching at a private school two bus stops away.</p>
+    <p class="tx">Being behind is not the same as being unable. It took me four years and one patient teacher to believe that.</p>
+    <p class="tx">This year she asked whether the tuition centre needed an evening teacher. It did.</p>
+    <p class="tx">On a Tuesday in July she stood in front of a batch of sixteen children, most of them first-generation learners, and wrote a quadratic equation on the board. She told them the thing she wishes someone had told her in Class 8: that being behind is not the same as being unable.</p>
+    <p class="tx">Her mother still does the arithmetic at the kitchen table. It looks different now.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">Educational Assistance</h2>
+    <p class="tx">School fees, books, uniforms and a free tuition centre for first-generation learners.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Senior care</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Livelihoods</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">Special education</p>
+    <h3 class="s">The first word</h3>
+    <p class="tx">He was six and had never spoken a word at school. In his second term he asked for water.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p30">
+  <header class="ph">
+    <span class="pn">30 / 40</span>
+    <h1 class="pt">Story · a-room-with-a-name-on-the-door</h1>
+    <p class="pp">/stories/a-room-with-a-name-on-the-door</p>
+    <p class="pd"><span>Meta description</span> For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">The first thing he asked for was a nail. Not a bed, not a meal — a nail, so that he could hang a photograph above his cot.</p>
+    <p class="tx">He had worked for thirty years as a loader at a wholesale market in Chennai. When the work ended, the room he rented went with it. He spent eleven years moving between a nephew's house, a temple verandah and a rented bed in a men's shelter.</p>
+    <p class="tx">He came to Anandam in 2019 through a social worker at a government hospital. The admission conversation took an hour, most of it about what he could still do for himself rather than what he needed.</p>
+    <p class="tx">His room is small: a cot, a steel cupboard, a plastic chair and a window that faces the courtyard. On the wall above the cot there is a photograph of his mother, and beside it a calendar he marks every morning.</p>
+    <p class="tx">Here the door has my name on it. In eleven years, no door had my name on it.</p>
+    <p class="tx">He eats breakfast at seven, reads the Tamil paper until ten, and walks the courtyard in the evening with two other residents. On Fridays he watches a film in the common room and complains, reliably, about the songs.</p>
+    <p class="tx">What he says he values most is not the food or the medical care, though he needs both. It is that nobody asks him when he is leaving.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">A Free Home for Senior Citizens</h2>
+    <p class="tx">A permanent, free home for 110 elders who have no income and no one to care for them.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Education</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Livelihoods</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">Special education</p>
+    <h3 class="s">The first word</h3>
+    <p class="tx">He was six and had never spoken a word at school. In his second term he asked for water.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p31">
+  <header class="ph">
+    <span class="pn">31 / 40</span>
+    <h1 class="pt">Story · twelve-weeks-one-sewing-machine</h1>
+    <p class="pp">/stories/twelve-weeks-one-sewing-machine</p>
+    <p class="pd"><span>Meta description</span> A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">The first thing she stitched was a straight line on a piece of scrap cloth. It took her forty minutes and it was crooked.</p>
+    <p class="tx">She was thirty-four, had studied to Class 9, and had spent the previous decade doing domestic work in four houses a day. The income was steady and the work was not, and she wanted something she could do sitting down, at home, when her daughter came back from school.</p>
+    <p class="tx">The Women Empowerment initiative runs a four-month basic tailoring course. Machines, thread, cloth and instruction are free. The batch she joined had eighteen women, most of them from the same few streets.</p>
+    <p class="tx">By week six she had stitched a blouse. By week ten she had stitched four, and a neighbour had asked how much she charged. She had no idea, so the teacher sat with her and worked out the costing: cloth, thread, electricity, her time.</p>
+    <p class="tx">The machine costs me seven hundred rupees a month. The first month I earned four thousand. The maths is not difficult.</p>
+    <p class="tx">She rents a machine for ₹700 a month. Her first month of orders brought in just over ₹4,000 — less than her domestic work, but done at home, in her own time.</p>
+    <p class="tx">The initiative still takes her calls. When a bridal order came in that she could not handle alone, she brought it to the tailoring room and finished it there with two other graduates.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">Women Empowerment</h2>
+    <p class="tx">Free certified skill training for single mothers, widows and underprivileged women, with Atos Foundation.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Education</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Senior care</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Special education</p>
+    <h3 class="s">The first word</h3>
+    <p class="tx">He was six and had never spoken a word at school. In his second term he asked for water.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p32">
+  <header class="ph">
+    <span class="pn">32 / 40</span>
+    <h1 class="pt">Story · the-first-word</h1>
+    <p class="pp">/stories/the-first-word</p>
+    <p class="pd"><span>Meta description</span> He was six and had never spoken a word at school. In his second term he asked for water.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">His mother had been told, by three different people, that he was 'not normal' and that she should stop expecting him to learn.</p>
+    <p class="tx">He was six when he came to the Special School in 2023. He could sort objects by colour, remembered every route his mother took to the market, and did not speak. Not at school, not at home, not to his grandmother, who he followed everywhere.</p>
+    <p class="tx">The assessment took two afternoons. The speech therapist found that he understood far more than he could say. The plan that followed was not ambitious: one word a week, chosen from things he actually wanted — water, biscuit, ball, Amma.</p>
+    <p class="tx">The teaching was visual. A picture card, a spoken word, a hand guiding his to point. Repetition, and no pressure to perform in front of a group.</p>
+    <p class="tx">He did not need a miracle. He needed someone to spend two afternoons finding out what he already understood.</p>
+    <p class="tx">In his second term, during a break, he walked to the teacher's desk and said the Tamil word for water. It was the first word anyone at the school had heard him speak.</p>
+    <p class="tx">He is eight now. He speaks in short sentences, reads a little, and has a friend he plays with at break. His mother has stopped apologising for him in waiting rooms.</p>
+    <p class="tx">The school's speech therapist sees eleven children a week. Most of them are on the same slow, unglamorous path: one word at a time, with a family learning alongside.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">Anandam Special School</h2>
+    <p class="tx">Specialist education, therapy and family support for children with learning difficulties.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Education</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Senior care</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Livelihoods</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p33">
+  <header class="ph">
+    <span class="pn">33 / 40</span>
+    <h1 class="pt">Story · medicines-that-do-not-stop-at-the-counter</h1>
+    <p class="pp">/stories/medicines-that-do-not-stop-at-the-counter</p>
+    <p class="pd"><span>Meta description</span> A free prescription is only free if the tablets are in the bag and someone checks whether they were taken.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">The Medical Care Centre sees patients who have often stopped treatment before they arrive — not because it did not work, but because the tablets ran out and money ran out sooner.</p>
+    <p class="tx">So the centre does two things that a normal outpatient clinic does not. It dispenses the medicines on site, free, before the patient leaves. And it keeps a record, so that the next visit starts with what happened after the last one.</p>
+    <p class="tx">The pharmacist explains dosage in Tamil, writes it on the box in large letters for patients who read slowly, and asks them to repeat it back.</p>
+    <p class="tx">A monthly review looks at which medicines run out most often, and the stock is adjusted. When something is unavailable, the desk says so rather than sending the patient away to find out for themselves.</p>
+    <p class="tx">A prescription the patient cannot fill is not treatment. It is paperwork.</p>
+    <p class="tx">None of this is dramatic. It is the difference between a consultation that ends at the door and care that continues past it.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">Medical Care Centre</h2>
+    <p class="tx">Free consultations, medicines and follow-up care for low-income households in Ambattur.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Education</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Senior care</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Livelihoods</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p34">
+  <header class="ph">
+    <span class="pn">34 / 40</span>
+    <h1 class="pt">Story · a-herd-not-counted-in-litres</h1>
+    <p class="pp">/stories/a-herd-not-counted-in-litres</p>
+    <p class="pd"><span>Meta description</span> At Hari Goshala no animal is kept for milk. The only measure is whether it is well.</p>
+  </header>
+  <div class="pb">
+    <p class="tx">The Goshala near Melkondaiyur receives animals that have stopped being useful to someone: too old to plough, too injured to walk, a calf abandoned at a market.</p>
+    <p class="tx">The first task on arrival is a veterinary examination. Some animals need weeks of wound care. Some are blind, or lame, and will stay for the rest of their lives.</p>
+    <p class="tx">The Trust does not sell milk and does not sell animals. Fodder is partly grown on its own land and partly bought, which makes the Goshala one of the most predictable costs on the campus and therefore one of the easiest to underfund.</p>
+    <p class="tx">A morning at the Goshala is mostly logistics: water, fodder, cleaning, and a head count that confirms every animal is standing.</p>
+    <p class="tx">An animal that cannot give you anything still deserves to be fed. That is the whole argument.</p>
+    <p class="tx">School groups visit through the year. The lesson is deliberately plain: an animal that cannot give you anything still deserves to be fed.</p>
+    <p class="tx">Names and identifying details have been withheld or generalised at the Trust’s request, in line with its privacy policy for residents, students and beneficiaries.</p>
+    <p class="lbl">Related initiative</p>
+    <h2 class="s">Hari Goshala</h2>
+    <p class="tx">Shelter, fodder and veterinary care for cattle in distress, near Melkondaiyur.</p>
+    <p class="lbl">Explore</p>
+    <p class="lbl">Share this story</p>
+    <p class="lbl">Monthly letter</p>
+    <p class="lbl">More stories</p>
+    <p class="lbl">Education</p>
+    <h3 class="s">The teacher who came back</h3>
+    <p class="tx">She sat in the third row of the tuition centre for four years. This year she stood at the front of it.</p>
+    <p class="lbl">Senior care</p>
+    <h3 class="s">A room with a name on the door</h3>
+    <p class="tx">For eleven years he slept wherever he could. At the Home he has a cot, a cupboard and a nameplate.</p>
+    <p class="lbl">Livelihoods</p>
+    <h3 class="s">Four months, one sewing machine</h3>
+    <p class="tx">A tailoring course, a rented machine and a queue of neighbours who now pay for her blouses.</p>
+    <p class="lbl">7 programmes · see all initiatives</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">The next story needs a funder.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p35">
+  <header class="ph">
+    <span class="pn">35 / 40</span>
+    <h1 class="pt">Newsletters</h1>
+    <p class="pp">/newsletters</p>
+    <p class="pd"><span>Meta description</span> Editions of Anandam Trust's newsletter, listed by publication period: programme updates, kitchen costs, exam results and what the goshala needs next.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Newsletters</p>
+    <h2 class="s">The letter, by season. Real numbers.</h2>
+    <p class="tx">Written by the office, not an agency. What the kitchen spent, what the clinic treated, which child passed, what the goshala needs before the rains.</p>
+    <p class="lbl">Subscribe</p>
+    <h2 class="s">Join the list.</h2>
+    <p class="tx">Roughly 900 words a few times a year, with the unglamorous details. No fundraising pressure and no sharing of your address.</p>
+    <p class="lbl">Email address Subscribe</p>
+    <p class="tx">Newsletter editions only. No sharing, unsubscribe any time.</p>
+    <h2 class="s">Printed copies</h2>
+    <p class="tx">The letter is printed in a small run for donors without email. Ask the office to post one, or collect it at the campus.</p>
+    <p class="lbl">Request by post</p>
+    <p class="tx">Editions are listed by their publication period, newest first. Read the Newsletter opens that edition’s PDF in a new tab.</p>
+    <h2 class="s">Archive</h2>
+    <p class="lbl">Newsletter</p>
+    <p class="lbl">Latest Edition</p>
+    <h3 class="s">September – November 2026</h3>
+    <p class="tx">Three months across the campus: the Home and its wards, the tuition centre, the clinic, the Women Empowerment initiative and the goshala, with the costs and numbers behind each update.</p>
+    <p class="lbl">Read the Newsletter</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">June – August 2026</h3>
+    <p class="tx">The school year opening at the tuition centre, the clinic's monsoon caseload, and a full quarter of work at the Women Empowerment initiative.</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">March – May 2026</h3>
+    <p class="tx">Exam season at the tuition centre, the summer kitchen at the Home, and the goshala's fodder plan going into the rains.</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">October – December 2024</h3>
+    <p class="tx">The Deepavali season at the Women Empowerment initiative, festival days at the Home, and the year closing across every programme.</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">July – September 2024</h3>
+    <p class="tx">The new school year at the tuition centre, the clinic's outreach camps, and the herd through the first rains.</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">March – June 2024</h3>
+    <p class="tx">Results season at the tuition centre, the summer kitchen, and a full quarter of updates from every initiative of the Trust.</p>
+    <p class="lbl">Newsletter</p>
+    <h3 class="s">October 2023 – January 2024</h3>
+    <p class="tx">The year-end at the Home, the tuition centre's revision batches, and the goshala's winter fodder.</p>
+    <p class="tx">Looking for programme updates instead? Read the newsroom.</p>
+    <p class="lbl">Every contribution counts</p>
+    <h2 class="s">Small acts. Shared strength.</h2>
+    <p class="tx">Your gift keeps the kitchen running, the clinic open and the tuition centre free.</p>
+    <p class="lbl">Donate now Other ways to help</p>
+  </div>
+</section>
+<section class="page" id="p36">
+  <header class="ph">
+    <span class="pn">36 / 40</span>
+    <h1 class="pt">Privacy policy</h1>
+    <p class="pp">/policies/privacy</p>
+    <p class="pd"><span>Meta description</span> What Anandam Trust collects through this website, why, and how to ask for it to be removed.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Policies</p>
+    <h2 class="s">Privacy policy</h2>
+    <p class="tx">This site collects very little. This page says exactly what, in plain language.</p>
+    <p class="lbl">Last updated: December 2026</p>
+    <h2 class="s">What we collect</h2>
+    <p class="li">The name, email, phone number, topic and message you type into a contact, volunteer, pledge or newsletter form.</p>
+    <p class="li">Nothing else. There is no account system, no advertising tracker and no analytics script on this site.</p>
+    <h2 class="s">Why we collect it</h2>
+    <p class="tx">Only to answer your enquiry, arrange a donation or visit, or send the monthly letter you asked for. We do not use it for anything else and we do not build profiles.</p>
+    <h2 class="s">Who sees it</h2>
+    <p class="tx">The Trust office staff who need it to respond. We do not sell, rent or share your details with third parties. If a form is delivered through a mailing or CRM service, that provider processes it only on our instructions.</p>
+    <h2 class="s">Cookies and third parties</h2>
+    <p class="tx">This site sets no advertising or analytics cookies. Links to Google Maps and WhatsApp open in a new tab and load only when you click them; those services then apply their own privacy policies.</p>
+    <h2 class="s">How long we keep it</h2>
+    <p class="tx">Enquiries are kept for up to two years so that a conversation can be picked up again. Newsletter addresses are kept until you unsubscribe. Donation records are kept for the period required by Indian tax and trust law.</p>
+    <h2 class="s">Your choices</h2>
+    <p class="li">Ask us what we hold about you, and ask for a copy.</p>
+    <p class="li">Ask us to correct or delete it, unless we are legally required to keep it.</p>
+    <p class="li">Unsubscribe from the newsletter from any issue, or by calling the office.</p>
+    <p class="tx">Write to anandamtrust2003@gmail.com or call 044-26860099. We respond within a month.</p>
+    <h2 class="s">Residents, students and beneficiaries</h2>
+    <p class="tx">Personal information about residents, students and beneficiaries is never published without written consent. Where a story is told on this site, names and identifying details are withheld or generalised. Photographs of residents or children are not taken without written consent, and are never sold or licensed.</p>
+    <h2 class="s">Children</h2>
+    <p class="tx">Forms on this site are intended for adults. We do not knowingly collect information from a child under 18 without a parent or guardian's involvement.</p>
+    <h2 class="s">Changes</h2>
+    <p class="tx">If this policy changes, the date at the top changes with it. See also our terms of use and donation and refund policy.</p>
+  </div>
+</section>
+<section class="page" id="p37">
+  <header class="ph">
+    <span class="pn">37 / 40</span>
+    <h1 class="pt">Terms of use</h1>
+    <p class="pp">/policies/terms</p>
+    <p class="pd"><span>Meta description</span> The terms that apply to this website, its content and the donations described on it.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Policies</p>
+    <h2 class="s">Terms of use</h2>
+    <p class="tx">The rules that apply to this website and to the information on it.</p>
+    <p class="lbl">Last updated: December 2026</p>
+    <h2 class="s">Who we are</h2>
+    <p class="tx">This website is operated by Anandam Trust, a public charitable trust registered in 1995 and based at Anna Street, Gangai Nagar, Kallikuppam, Ambattur, Chennai – 600053, India.</p>
+    <h2 class="s">Using this site</h2>
+    <p class="tx">You may read, print and share the pages here for personal, educational or charitable purposes, with the source credited. You may not resell the content, present it as your own, or use the Trust's name or logo in a way that suggests endorsement of a product or a political candidate.</p>
+    <h2 class="s">Information and figures</h2>
+    <p class="tx">Programme descriptions and cumulative figures are provided by the Trust and reviewed annually. Where a figure has not been independently verified, the page says so. If you spot an error, please tell the office so it can be corrected.</p>
+    <p class="tx">Anandam is a free home for senior citizens. It is not a paid home and it has no branches. No person or agency is authorised to collect donations on the Trust's behalf.</p>
+    <h2 class="s">Donations</h2>
+    <p class="tx">A pledge made through this site is a statement of intent, not a payment. Online payment is being configured; until it is live, no money is taken by this website. Donations are completed through the Trust office, which issues a receipt. Tax deductibility under Section 80G depends on the Trust's current registration status — please confirm with the office before relying on it.</p>
+    <p class="tx">Foreign contributions require FCRA registration, which the Trust does not currently hold. Please contact the office before transferring from outside India.</p>
+    <h2 class="s">Photographs and stories</h2>
+    <p class="tx">Photographs of the Home for senior citizens, the education centre, the special school and the medical centre were supplied by Anandam Trust and show its own residents and rooms; the remaining photographs are illustrative stock images or illustrations created for the site. depict specific residents or beneficiaries. Stories are drawn from programme notes with names and identifying details withheld or generalised at the Trust's request.</p>
+    <h2 class="s">External links</h2>
+    <p class="tx">Links to other websites are provided for convenience. The Trust does not control those sites and is not responsible for their content or privacy practices.</p>
+    <h2 class="s">Liability</h2>
+    <p class="tx">The site is provided as it is. To the extent permitted by law, the Trust is not liable for indirect losses arising from use of the site. Nothing here limits liability that cannot be limited under Indian law.</p>
+    <h2 class="s">Governing law</h2>
+    <p class="tx">These terms are governed by the laws of India, and the courts of Chennai have exclusive jurisdiction.</p>
+    <h2 class="s">Contact</h2>
+    <p class="tx">Questions about these terms: anandamtrust2003@gmail.com or 044-26860099. See also the privacy policy and donation and refund policy.</p>
+  </div>
+</section>
+<section class="page" id="p38">
+  <header class="ph">
+    <span class="pn">38 / 40</span>
+    <h1 class="pt">Refund policy</h1>
+    <p class="pp">/policies/refund</p>
+    <p class="pd"><span>Meta description</span> How Anandam Trust handles donations, errors, duplicate payments, refunds and monthly gifts.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Policies</p>
+    <h2 class="s">Donation and refund policy</h2>
+    <p class="tx">Donations are voluntary, and a mistake should not cost you money. Here is how we handle both.</p>
+    <p class="lbl">Last updated: December 2026</p>
+    <h2 class="s">Donations are voluntary</h2>
+    <p class="tx">A gift to Anandam Trust is a voluntary contribution to a registered public charitable trust. It is not a purchase, and no goods or services are supplied in return beyond a receipt and, where requested, a utilisation summary.</p>
+    <h2 class="s">No online payment yet</h2>
+    <p class="tx">This website does not take payments. Pledges submitted here are passed to the office, which calls you to complete the transfer. If you have made a pledge and do not wish to proceed, simply say so on the call — no payment will have been taken.</p>
+    <h2 class="s">Duplicates and errors</h2>
+    <p class="tx">If you are charged twice, charged the wrong amount, or transferred to the wrong account by mistake, contact the office within 14 days. We will verify the transaction and refund the erroneous amount to the original payment method within 10 working days of confirmation. Bank charges imposed by your bank are outside our control.</p>
+    <h2 class="s">Change of mind</h2>
+    <p class="tx">If you have donated and want the gift returned, write to the office within 14 days. Where the funds have not yet been spent on the programme you named, the Trust will refund them. Where they have already been applied — for example to a school fee already paid — the Trust will explain what the money did and discuss alternatives.</p>
+    <h2 class="s">Monthly giving</h2>
+    <p class="tx">A standing instruction or UPI mandate can be cancelled at any time by telling the office or your bank. Please cancel at least three working days before the next debit. Amounts debited before cancellation are treated as received donations.</p>
+    <h2 class="s">Receipts and 80G</h2>
+    <p class="tx">Every gift is receipted. An 80G receipt is issued with the Trust's registration details. If a receipt is wrong or missing, tell the office and a corrected receipt will be issued. Refunds will require the original receipt to be cancelled.</p>
+    <h2 class="s">How to reach us</h2>
+    <p class="tx">Donations desk: 94449 53268 or 97104 46131. Office: 044-26860099, 10.00 AM – 5.00 PM, Monday to Saturday. Email anandamtrust2003@gmail.com. Please quote the date, amount and payment reference.</p>
+    <h2 class="s">Related</h2>
+    <p class="tx">See the privacy policy and terms of use.</p>
+  </div>
+</section>
+<section class="page" id="p39">
+  <header class="ph">
+    <span class="pn">39 / 40</span>
+    <h1 class="pt">Credits &amp; sources</h1>
+    <p class="pp">/credits</p>
+    <p class="pd"><span>Meta description</span> Sources and licences for the photographs and illustrations used on this website.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Credits</p>
+    <h2 class="s">Images, typefaces and licences.</h2>
+    <p class="tx">Photographs on this site are either licensed stock images, illustrations created for the site, or pictures supplied by Anandam Trust itself. The banner photographs of residents, students and staff are supplied by the Trust, taken with their consent.</p>
+    <p class="lbl">Stock photography</p>
+    <h2 class="s">Pixabay Content Licence</h2>
+    <p class="tx">The photographs below are used under the Pixabay Content Licence, which permits free commercial use without attribution. Attribution is given here anyway, because photographers deserve it.</p>
+    <p class="lbl">Stock photograph credits</p>
+    <p class="lbl">File · Photographer · Source</p>
+    <p class="lbl">medical-camp.jpg · kumarsu6745_ · pixabay.com</p>
+    <p class="lbl">goshala-fodder.jpg · WFranz · pixabay.com</p>
+    <p class="lbl">goshala-visit.jpg · Sunriseforever · pixabay.com</p>
+    <p class="lbl">comfort-hero.jpg · sabinevanerp · pixabay.com</p>
+    <p class="lbl">comfort-nursing.jpg · modovisible · pixabay.com</p>
+    <p class="lbl">Supplied by the Trust</p>
+    <h2 class="s">Homepage banners</h2>
+    <p class="tx">The seven homepage banners in public/stock/banners/ were supplied by Anandam Trust and show its own campus, residents, students, staff and animals. They are not stock photographs. The palliative care banner is an architect's render of the planned building, not a photograph of an existing one.</p>
+    <p class="li">campus-building.jpg — The Anandam building on Padi Main Road, used on the home, about and initiatives pages</p>
+    <p class="li">banner-home.jpg — Free home for senior citizens</p>
+    <p class="li">banner-education.jpg — Free education centre</p>
+    <p class="li">banner-medical.jpg — Free medical care centre</p>
+    <p class="li">banner-special-school.jpg — Free special school</p>
+    <p class="li">banner-goshala.jpg — Hari Goshala</p>
+    <p class="li">banner-women.jpg — The computer hall of the Women Empowerment initiative</p>
+    <p class="li">banner-palliative.jpg — Upcoming pain and palliative care centre (architect's render)</p>
+    <p class="li">palliative-hero.jpg — The same render, used for the centre's page and gallery</p>
+    <h2 class="s">The education centre</h2>
+    <p class="tx">The photographs below were supplied by Anandam Trust and show its own tuition centre, library, computer room and classrooms. They are not stock photographs.</p>
+    <p class="li">education-hero.jpg — The tuition centre banner</p>
+    <p class="li">education-classroom.jpg — The afternoon batch at their desks</p>
+    <p class="li">education-tuition.jpg — The evening tuition class</p>
+    <p class="li">education-books.jpg — Reading in the library</p>
+    <p class="li">education-mentor.jpg — Teenage students with their teacher</p>
+    <p class="li">education-computer-1.jpg — Computer class</p>
+    <p class="li">education-computer-2.jpg — The computer room</p>
+    <p class="li">education-snack.jpg — The evening snack</p>
+    <p class="li">education-blackboard.jpg — The poem on the classroom board</p>
+    <h2 class="s">The Home for senior citizens</h2>
+    <p class="tx">The photographs below were supplied by Anandam Trust and show the Home, its residents, its library, wards, clinic and therapy room. They are not stock photographs.</p>
+    <p class="li">home-dining.jpg — Residents at lunch in the dining hall</p>
+    <p class="li">home-hero.jpg — Residents at a morning gathering in the hall</p>
+    <p class="li">home-library.jpg — The library corner</p>
+    <p class="li">home-chess.jpg — Chess in the common room</p>
+    <p class="li">home-ward.jpg — The men's ward</p>
+    <p class="li">home-ward-women.jpg — The women's ward</p>
+    <p class="li">home-nursing.jpg — Morning care at the bedside</p>
+    <p class="li">home-physio.jpg — The physiotherapy room</p>
+    <p class="li">home-clinic.jpg — The clinic desk</p>
+    <h2 class="s">Anandam Women Empowerment</h2>
+    <p class="tx">The photographs below were supplied by Anandam Trust and show its own Women Empowerment initiative — the computer hall, tailoring room, aari embroidery class, bakery, fashion designing class and diaper unit. They are not stock photographs.</p>
+    <p class="li">women-hero.jpg — The team on stage at the 23rd Annual Day</p>
+    <p class="li">women-computer.jpg — The computer literacy class</p>
+    <p class="li">women-tailoring.jpg — The tailoring room</p>
+    <p class="li">women-aari.jpg — Aari embroidery, in the round</p>
+    <p class="li">women-bakery.jpg — Shaping cookies in the bakery unit</p>
+    <p class="li">women-fashion.jpg — A fashion designing session</p>
+    <p class="li">women-hygiene.jpg — Cutting pads at the diaper unit</p>
+    <h2 class="s">Anandam Medical Care Centre</h2>
+    <p class="tx">The photographs below were supplied by Anandam Trust and show its own medical centre — the building and its staff, the consultation room, the reception and dispensary windows, physiotherapy and the scan room. They are not stock photographs.</p>
+    <p class="li">medical-hero.jpg — The team outside the centre</p>
+    <p class="li">medical-consult.jpg — A consultation</p>
+    <p class="li">medical-opd.jpg — Writing the prescription</p>
+    <p class="li">medical-reception.jpg — The reception counter</p>
+    <p class="li">medical-desk.jpg — The records desk</p>
+    <p class="li">medical-pharmacy.jpg — The dispensary window</p>
+    <p class="li">medical-pharmacy-window.jpg — Medicines at the window</p>
+    <p class="li">medical-physio.jpg — Physiotherapy</p>
+    <p class="li">medical-ultrasound.jpg — The scan room</p>
+    <h2 class="s">Anandam Special School</h2>
+    <p class="tx">The photographs below were supplied by Anandam Trust and show its own special school — its classrooms, the sensory room, the computer row, craft sessions and students. They are not stock photographs.</p>
+    <p class="li">special-hero.jpg — A lesson at the front of the class</p>
+    <p class="li">special-learning.jpg — The classroom under the alphabet chart</p>
+    <p class="li">special-therapy.jpg — The sensory room</p>
+    <p class="li">special-family.jpg — A turn with the hoop</p>
+    <p class="li">special-art.jpg — Colouring a tree</p>
+    <p class="li">special-drawing.jpg — One-to-one at the desk</p>
+    <p class="li">special-group.jpg — Craft hour</p>
+    <p class="li">special-classroom.jpg — Students with their teacher</p>
+    <p class="li">special-computer.jpg — The computer row</p>
+    <p class="li">special-music.jpg — A drum lesson</p>
+    <h2 class="s">Anandam Hari Goshala</h2>
+    <p class="tx">The photograph below was supplied by Anandam Trust and shows its own cattle shelter at Melkondaiyur — the cows resting in the shed, with painted pictures of Krishna and his cows hung above them. It is not a stock photograph.</p>
+    <p class="li">goshala-hero.jpg — Cows resting in the shed at the Goshala</p>
+    <p class="li">banner-goshala.jpg — The Goshala shed, used on the home banner</p>
+    <p class="lbl">Illustrations</p>
+    <h2 class="s">Generated for this site</h2>
+    <p class="tx">Two illustrations — comfort-dementia.jpg and comfort-palliative.jpg — were created with an image-generation model for this site. They are illustrative, contain no identifiable person, and should be replaced with the Trust's own photographs when available.</p>
+    <p class="lbl">Typefaces</p>
+    <h2 class="s">SIL Open Font License</h2>
+    <p class="tx">Inter Tight (Rasmus Andersson) and Newsreader (Production Type) are self-hosted and licensed under the SIL Open Font License 1.1. Licence texts are in public/fonts/anandam/.</p>
+    <p class="tx">Replacing the imagery. The Trust is cataloguing its own archive and has asked that no resident or child be photographed without written consent. When approved photographs arrive, they should replace files in public/stock/ with the same filenames so that no page breaks.</p>
+  </div>
+</section>
+<section class="page" id="p40">
+  <header class="ph">
+    <span class="pn">40 / 40</span>
+    <h1 class="pt">Search</h1>
+    <p class="pp">/search</p>
+    <p class="pd"><span>Meta description</span> Search Anandam Trust's initiatives, programmes, stories and news.</p>
+  </header>
+  <div class="pb">
+    <p class="lbl">Search</p>
+    <h2 class="s">Search Anandam.</h2>
+    <p class="tx">Find an initiative, a programme, a story or a page.</p>
+    <p class="lbl">Search term Search</p>
+    <p class="lbl">Try one of these</p>
+    <p class="tx">donate senior citizens tuition medical volunteer goshala special school admissions</p>
+    <p class="lbl">Anandam Home Education Women Empowerment Hari Goshala</p>
+    <p class="lbl">Browse all seven initiatives Ask a person instead</p>
+  </div>
+</section>
+
+</body>
+</html>

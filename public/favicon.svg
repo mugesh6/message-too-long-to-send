@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Anandam Trust">
+  <circle cx="24" cy="24" r="23" fill="#142b49"/>
+  <g fill="#f5b942">
+    <ellipse cx="24" cy="13.5" rx="5" ry="3.1" transform="rotate(0 24 13.5)"/>
+    <ellipse cx="32.2" cy="17.45" rx="5" ry="3.1" transform="rotate(51.43 32.2 17.45)"/>
+    <ellipse cx="34.24" cy="26.34" rx="5" ry="3.1" transform="rotate(102.86 34.24 26.34)"/>
+    <ellipse cx="28.55" cy="33.46" rx="5" ry="3.1" transform="rotate(154.29 28.55 33.46)"/>
+    <ellipse cx="19.45" cy="33.46" rx="5" ry="3.1" transform="rotate(205.71 19.45 33.46)"/>
+    <ellipse cx="13.76" cy="26.34" rx="5" ry="3.1" transform="rotate(257.14 13.76 26.34)"/>
+    <ellipse cx="15.8" cy="17.45" rx="5" ry="3.1" transform="rotate(308.57 15.8 17.45)"/>
+  </g>
+  <circle cx="24" cy="24" r="4.4" fill="#fffcf5"/>
+</svg>

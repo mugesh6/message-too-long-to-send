@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Anandam Trust design tokens. One accent family, calm neutrals,
+   per-initiative tint bands, five-step type scale, 4px spacing.
+------------------------------------------------------------------- */
+@theme {
+  --color-paper: #fffcf5;
+  --color-surface: #ffffff;
+  --color-ink: #142b49;
+  --color-royal: #254a91;
+  --color-body: #33425c;
+  --color-muted: #47536b;
+  --color-line: #e8e2d3;
+  --color-gold: #f5b942;
+  --color-gold-deep: #6f4b07;
+  --color-orange: #f28c38;
+  --color-orange-deep: #96430f;
+  --color-sky: #e5f2ff;
+  --color-lavender: #ede5fa;
+  --color-peach: #fff0e5;
+  --color-mint: #e6f5ec;
+
+  --font-sans: "Anandam Sans", "Inter Tight Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Anandam Serif", "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgba(20, 43, 73, 0.04), 0 12px 32px -12px rgba(20, 43, 73, 0.16);
+  --shadow-lift: 0 2px 6px rgba(20, 43, 73, 0.06), 0 30px 60px -24px rgba(20, 43, 73, 0.3);
+}
+
+@font-face {
+  font-family: "Anandam Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/anandam/inter-tight-normal-latin-ext.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anandam Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/anandam/inter-tight-normal-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anandam Serif";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/anandam/newsreader-normal-latin-ext.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anandam Serif";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/anandam/newsreader-normal-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --header-h: 76px;
+  --font-scale: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: calc(1rem * var(--font-scale));
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #f5b942;
+  color: #142b49;
+}
+
+:focus-visible {
+  outline: 2px solid #254a91;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* display type: tight tracking, balanced wrapping */
+@layer components {
+  .display {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+}
+
+/* page container: centred, with gutters that keep phone text off the edges */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Facts strip under the hero: one fact at a time, fading gently in place,
+   so no line is ever cut at the screen edge and nothing is overlapped. */
+.fact-item {
+  animation: fact-cycle 6s ease-in-out both;
+}
+
+@keyframes fact-cycle {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fact-item {
+    animation: none;
+  }
+}
+
+/* Soft dark blur behind the wordmark: keeps the letters legible while the
+   edges and halo stay soft. */
+.wordmark-blur {
+  text-shadow:
+    0 0 0.08em color-mix(in srgb, currentColor 45%, transparent),
+    0 0 0.22em color-mix(in srgb, currentColor 30%, transparent);
+  filter: blur(0.4px);
+}
+
+
+.prose-anandam p {
+  margin: 0 0 1.15em;
+  max-width: 68ch;
+}
+.prose-anandam h2 {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 2.2em 0 0.7em;
+}
+.prose-anandam h3 {
+  color: var(--color-ink);
+  font-weight: 650;
+  font-size: 1.15rem;
+  margin: 1.8em 0 0.5em;
+}
+.prose-anandam blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  border-left: 3px solid #f5b942;
+  padding-left: 20px;
+  margin: 2em 0;
+}
+.prose-anandam ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4em;
+}
+.prose-anandam li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: 0.55em;
+  max-width: 66ch;
+}
+.prose-anandam li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+
+/* gentle reveal used by scroll-reveal wrappers */
+@keyframes a-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes a-kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes a-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+.animate-drift {
+  animation: a-drift 7s ease-in-out infinite;
+}
+.kenburns {
+  animation: a-kenburns 14s ease-out forwards;
+}
+
+/* high contrast + larger text helpers driven by the accessibility panel */
+html.hc {
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-body: #0b1524;
+  --color-muted: #24344d;
+  --color-line: #6b7689;
+  --color-ink: #000000;
+  --color-royal: #12306b;
+  --color-gold: #ffcc33;
+}
+html.hc img {
+  filter: contrast(1.08) saturate(1.1);
+}
+html.hc .soft-photo {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Many Hands Hub — the contribution board on /get-involved.
+   Its own token set (deep teal canvas, cream type, amber action) so the
+   page reads as one board rather than a stack of generic cards.
+------------------------------------------------------------------- */
+.hub {
+  --hub-bg: #0e3b3a;
+  --hub-raised: #144a47;
+  --hub-sunken: #0b3130;
+  --hub-fg: #f7f3e8;
+  --hub-heading: #ffffff;
+  --hub-muted: #cfdcd7;
+  --hub-accent: #f2b84b;
+  --hub-accent-ink: #0e3b3a;
+  --hub-line: rgba(247, 243, 232, 0.18);
+  --hub-radius: 16px;
+  background:
+    radial-gradient(60rem 32rem at 82% -8%, rgba(242, 184, 75, 0.16), transparent 62%),
+    radial-gradient(46rem 30rem at -10% 12%, rgba(80, 168, 150, 0.2), transparent 60%),
+    var(--hub-bg);
+  color: var(--hub-fg);
+}
+
+.hub :focus-visible {
+  outline: 2px solid var(--hub-accent);
+  outline-offset: 3px;
+}
+
+.hub-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hub-accent);
+}
+
+.hub-card {
+  background: var(--hub-raised);
+  border: 1px solid var(--hub-line);
+  border-radius: var(--hub-radius);
+}
+
+.hub-card-link {
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.hub-card-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(242, 184, 75, 0.55);
+  background: #17514d;
+}
+
+.hub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--hub-line);
+  background: transparent;
+  color: var(--hub-fg);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.hub-chip:hover {
+  border-color: var(--hub-accent);
+}
+
+.hub-chip[aria-pressed="true"] {
+  background: var(--hub-accent);
+  border-color: var(--hub-accent);
+  color: var(--hub-accent-ink);
+}
+
+.hub-cta,
+.hub-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.hub-cta {
+  background: var(--hub-accent);
+  color: var(--hub-accent-ink);
+}
+
+.hub-cta:hover {
+  transform: translateY(-1px);
+  background: #ffcb63;
+}
+
+.hub-ghost {
+  border: 1px solid var(--hub-line);
+  color: var(--hub-fg);
+}
+
+.hub-ghost:hover {
+  border-color: var(--hub-accent);
+  color: var(--hub-accent);
+}
+
+.hub-skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(247, 243, 232, 0.08), rgba(247, 243, 232, 0.17), rgba(247, 243, 232, 0.08));
+  background-size: 220% 100%;
+  animation: hub-sweep 1.5s ease-in-out infinite;
+}
+
+@keyframes hub-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-skeleton {
+    animation: none;
+  }
+  .hub-card-link:hover,
+  .hub-cta:hover {
+    transform: none;
+  }
+}
